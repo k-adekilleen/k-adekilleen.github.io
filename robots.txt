@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://k-adekilleen.github.io/sitemap.xml
+Sitemap: https://kadekilleen.com/sitemap.xml
