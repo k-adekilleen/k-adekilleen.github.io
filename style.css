@@ -770,18 +770,44 @@ main .about-first ~ .section .section-head h2,
 .projects-hero .lede { margin-top: 0; }
 @media (max-width: 859px) { .index-item h2 { padding-right: 28px; } }
 
-/* Home: three areas as a plain list */
-.areas { border-top: 1px solid var(--rule-strong); max-width: 980px; }
-.areas > div {
+/* Fields: three numbered plates */
+.plates {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 4px 32px;
-    padding: 20px 0 22px;
-    border-bottom: 1px solid var(--rule);
+    border-top: 1px solid var(--rule-strong);
 }
-@media (min-width: 760px) { .areas > div { grid-template-columns: 220px 1fr; align-items: baseline; } }
-.areas dt { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.2; }
-.areas dd { color: var(--ink-2); font-size: 16px; max-width: 60ch; }
+@media (min-width: 860px) { .plates { grid-template-columns: repeat(3, 1fr); } }
+
+.plate {
+    padding: 28px 0 36px;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    gap: 18px;
+    align-content: start;
+}
+@media (min-width: 860px) {
+    .plate { padding: 28px 28px 40px; border-bottom: 0; border-left: 1px solid var(--rule); }
+    .plate:first-child { border-left: 0; padding-left: 0; }
+}
+.plate-top { display: flex; justify-content: space-between; align-items: baseline; }
+.plate-num { font-family: var(--serif); font-size: 44px; font-weight: 500; color: var(--accent); line-height: 1; }
+.plate-art { height: 120px; color: var(--ink); }
+.plate-art svg { height: 100%; width: auto; }
+.plate h3 { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.05; }
+.plate p { color: var(--ink-2); font-size: 15px; max-width: 38ch; }
+
+/* Line-art strokes inside plate SVGs draw in on reveal */
+.draw path, .draw line, .draw circle, .draw rect, .draw polyline {
+    stroke-dasharray: var(--len, 600);
+    stroke-dashoffset: var(--len, 600);
+    transition: stroke-dashoffset 2.2s var(--ease);
+}
+.in .draw path, .in .draw line, .in .draw circle, .in .draw rect, .in .draw polyline,
+.in.draw path, .in.draw line, .in.draw circle, .in.draw rect, .in.draw polyline { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .draw path, .draw line, .draw circle, .draw rect, .draw polyline { stroke-dasharray: none; stroke-dashoffset: 0; transition: none; }
+}
+
 
 /* 404 */
 .lost { min-height: calc(100svh - 64px - 140px); display: grid; place-content: center; gap: 18px; text-align: center; padding: 64px 0; }
