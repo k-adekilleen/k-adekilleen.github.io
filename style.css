@@ -636,6 +636,31 @@ main { flex: 1; width: 100%; }
 }
 @media (min-width: 860px) { .index-item .arrow { display: none; } }
 
+/* Work-in-progress placeholders (projects page) */
+.index-item .wip-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 860px) {
+    .index-item .wip-row { grid-template-columns: 1fr 1.25fr 280px; align-items: center; gap: 40px; }
+}
+.index-item.wip h2 { color: var(--ink-2); }
+.index-item .wip-thumb {
+    display: grid; place-items: center;
+    background:
+        repeating-linear-gradient(135deg, transparent 0 10px, var(--on-blue-rule) 10px 11px),
+        var(--blue-deep);
+}
+@media (max-width: 859px) { .index-item .wip-thumb { aspect-ratio: 16 / 6; } }
+.index-item .wip-thumb span {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--on-blue); background: var(--blue-deep); padding: 6px 12px;
+    border: 1px solid var(--on-blue-rule);
+}
+
 /* Project article */
 .article-hero { padding: clamp(40px, 6vw, 80px) 0 clamp(28px, 4vw, 44px); }
 .back-link {
