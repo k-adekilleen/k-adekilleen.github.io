@@ -1,5 +1,5 @@
 // Shared behaviour for every page: mobile nav, scroll reveals, line-art
-// draw-in, and the live UTC clock in the HUD labels.
+// draw-in, the live UTC clock in the HUD labels, and the contact-page clock.
 (() => {
     // ---- Mobile nav ----
     const toggle = document.querySelector('.nav-toggle');
@@ -56,5 +56,28 @@
         };
         tick();
         setInterval(tick, 1000);
+    }
+
+    // ---- Contact: the astrolabe needle is an hour hand set to Austin time ----
+    const needle = document.querySelector('.astrolabe .needle');
+    if (needle) {
+        const setHand = () => {
+            let h = 0, m = 0;
+            try {
+                const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+                h = +parts.find((p) => p.type === 'hour').value;
+                m = +parts.find((p) => p.type === 'minute').value;
+            } catch (e) { const d = new Date(); h = d.getHours(); m = d.getMinutes(); }
+            needle.style.transform = `rotate(${((h % 12) + m / 60) * 30}deg)`;
+        };
+        setHand();
+        setInterval(setHand, 30000);
+    }
+
+    // ---- For anyone reading the source ----
+    if (window.console && !window.__kkHello) {
+        window.__kkHello = true;
+        console.log('%cHello there.', 'font: 600 18px Georgia, serif;');
+        console.log('Thanks for looking under the hood. Try typing "ithaca" on the home page.\nIf you want to talk, kadekilleen23@gmail.com');
     }
 })();
