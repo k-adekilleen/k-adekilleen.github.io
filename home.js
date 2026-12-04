@@ -3,6 +3,8 @@
 // filled underneath, so nearer swells hide the ones (and the temple) behind them.
 // Moving the cursor through the sea leaves a wake: a dip under the cursor and
 // small ripples shed along its path. Rendering pauses when the hero is off screen.
+// The sky follows the clock in Austin: after dark there's a moon and a few stars.
+// Type "ithaca" (or tap the temple three times) and a boat heads for home.
 (() => {
     const canvas = document.getElementById('sea');
     if (!canvas || !canvas.getContext) return;
@@ -190,31 +192,81 @@
         }
         ctx.stroke();
 
-        // orbiting signal: a single orange dot on the limb
-        const oa = reduceMotion ? -0.9 : t * -0.00018;
-        ctx.rotate(-rot);
-        ctx.fillStyle = SIGNAL;
-        ctx.globalAlpha = rise;
+        ctx.restore();
+    }
+
+    // ---- Night sky (Austin local time) ----
+    function austinHour() {
+        try {
+            const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+            return +parts.find((p) => p.type === 'hour').value;
+        } catch (e) { return new Date().getHours(); }
+    }
+    const isNight = () => { const hr = austinHour(); return hr >= 19 || hr < 6; };
+    let night = isNight();
+    setInterval(() => { night = isNight(); }, 60000);
+
+    // fixed star field so it doesn't reshuffle on resize
+    const stars = [];
+    let seed = 2026;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 46; i++) stars.push({ x: rnd(), y: rnd(), r: rnd() < 0.15 ? 1.4 : 0.8, p: rnd() * 6.28 });
+
+    function drawSky(t) {
+        if (!night) return;
+        ctx.save();
+        for (const s of stars) {
+            const tw = reduceMotion ? 0.7 : 0.45 + 0.35 * Math.sin(t * 0.0012 + s.p);
+            ctx.fillStyle = `rgba(${CREAM}, ${tw.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(s.x * w, s.y * (horizon - 40), s.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        // crescent moon, up and to the left of the temple
+        const mx = small ? w * 0.82 : temple.cx - temple.w * 0.75;
+        const my = small ? horizon * 0.42 : horizon * 0.26;
+        const mr = small ? 14 : 20;
+        ctx.fillStyle = `rgba(${CREAM}, 0.9)`;
         ctx.beginPath();
-        ctx.arc(Math.cos(oa) * r, Math.sin(oa) * r, 3.2, 0, Math.PI * 2);
+        ctx.arc(mx, my, mr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = BLUE;
+        ctx.beginPath();
+        ctx.arc(mx + mr * 0.42, my - mr * 0.22, mr * 0.9, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
     }
 
-    // ---- Survey crosses in the sky ----
-    function drawGrid() {
-        const gap = small ? 56 : 72;
+    // ---- A boat bound for Ithaca ----
+    let voyage = null;   // start time
+    const VOYAGE = 14000;
+    function sail() { if (voyage === null) { voyage = performance.now() - start; play(); } }
+    function drawBoat(t) {
+        if (voyage === null) return;
+        const k = (t - voyage) / VOYAGE;
+        if (k >= 1) { voyage = null; return; }
+        const x = w + 60 - (w + 120) * k;
+        const bob = Math.sin(t * 0.004) * 1.6;
+        const y = horizon + (h - horizon) * 0.32 + bob;
+        const sc = small ? 1 : 1.5;
         ctx.save();
-        ctx.strokeStyle = `rgba(${CREAM}, 0.16)`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        for (let y = gap; y < horizon - 10; y += gap) {
-            for (let x = gap / 2; x < w; x += gap) {
-                ctx.moveTo(x - 3, y); ctx.lineTo(x + 3, y);
-                ctx.moveTo(x, y - 3); ctx.lineTo(x, y + 3);
-            }
-        }
+        ctx.translate(x, y);
+        ctx.scale(sc, sc);
+        ctx.strokeStyle = `rgba(${CREAM}, 0.95)`;
+        ctx.fillStyle = BLUE;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();                       // hull, bow to the left
+        ctx.moveTo(-30, -6); ctx.lineTo(26, -6); ctx.lineTo(18, 2); ctx.lineTo(-22, 2); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();                       // mast and square sail
+        ctx.moveTo(0, -6); ctx.lineTo(0, -44);
+        ctx.moveTo(-14, -40); ctx.lineTo(14, -40); ctx.lineTo(12, -14); ctx.lineTo(-12, -14); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();                       // oars
+        for (let i = 0; i < 4; i++) { ctx.moveTo(-16 + i * 9, -2); ctx.lineTo(-20 + i * 9, 8); }
         ctx.stroke();
+        ctx.fillStyle = SIGNAL;                // eye on the bow
+        ctx.beginPath(); ctx.arc(-24, -2, 1.6, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
     }
 
@@ -291,28 +343,6 @@
         }
     }
 
-    // ---- Reticle ----
-    function drawReticle() {
-        if (!mouse.inside || small) return;
-        const { x, y } = mouse;
-        ctx.save();
-        ctx.strokeStyle = `rgba(${CREAM}, 0.85)`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(x, y, 14, 0, Math.PI * 2);
-        ctx.moveTo(x - 26, y); ctx.lineTo(x - 18, y);
-        ctx.moveTo(x + 18, y); ctx.lineTo(x + 26, y);
-        ctx.moveTo(x, y - 26); ctx.lineTo(x, y - 18);
-        ctx.moveTo(x, y + 18); ctx.lineTo(x, y + 26);
-        ctx.stroke();
-        const brg = String(Math.round((x / w) * 360)).padStart(3, '0');
-        const rng = (Math.max(0, h - y) / h * 12).toFixed(1);
-        ctx.fillStyle = `rgba(${CREAM}, 0.85)`;
-        ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillText(`BRG ${brg}°  RNG ${rng} NM`, x + 22, y - 18);
-        ctx.restore();
-    }
-
     function draw(now) {
         const t = now - start;
         const rise = reduceMotion ? 1 : Math.min(1, Math.max(0, (t - 250) / 2600));
@@ -327,20 +357,21 @@
 
         ctx.fillStyle = BLUE;
         ctx.fillRect(0, 0, w, h);
-        drawGrid();
+        drawSky(t);
         drawRing(t, eased);
         drawTemple(eased, t);
         drawSea(reduceMotion ? 0 : t);
-        drawReticle();
+        drawBoat(t);
     }
 
     // ---- Loop control ----
     let raf = 0, visible = true;
     function loop(now) {
         draw(now);
+        if (reduceMotion && voyage === null) { raf = 0; return; }
         raf = requestAnimationFrame(loop);
     }
-    function play() { if (!raf && !reduceMotion && visible && !document.hidden) raf = requestAnimationFrame(loop); }
+    function play() { if (!raf && (!reduceMotion || voyage !== null) && visible && !document.hidden) raf = requestAnimationFrame(loop); }
     function pause() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
     if ('IntersectionObserver' in window) {
@@ -369,6 +400,24 @@
         }
     });
     hero.addEventListener('pointerleave', () => { mouse.inside = false; lastDrop = null; });
+
+    // ---- Easter egg triggers ----
+    let typed = '';
+    document.addEventListener('keydown', (e) => {
+        if (e.key.length !== 1 || e.metaKey || e.ctrlKey) return;
+        typed = (typed + e.key.toLowerCase()).slice(-6);
+        if (typed === 'ithaca') sail();
+    });
+    let taps = [];
+    canvas.addEventListener('click', (e) => {
+        const r = canvas.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const T = temple;
+        if (Math.abs(x - T.cx) > T.w * 0.55 || y > T.base || y < T.base - T.w * 0.75) return;
+        const now = performance.now();
+        taps = taps.filter((n) => now - n < 1500).concat(now);
+        if (taps.length >= 3) { taps = []; sail(); }
+    });
 
     let rt = 0;
     window.addEventListener('resize', () => {
