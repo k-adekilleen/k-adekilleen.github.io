@@ -2,22 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kadekilleen.com/</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kadekilleen.com/about.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <loc>https://kadekilleen.com/about</loc>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kadekilleen.com/projects.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <loc>https://kadekilleen.com/projects</loc>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kadekilleen.com/contact.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <loc>https://kadekilleen.com/contact</loc>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>

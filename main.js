@@ -78,7 +78,7 @@
 
             // Loupe: dots near the pointer swell and push gently outward.
             const lens = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, s: 0, ts: 0 };
-            const SIG = 70, AMP = 0.85, MAXR = 3.6, CUT = 9 * SIG * SIG, S2 = 2 * SIG * SIG;
+            const SIG = 95, AMP = 1.5, MAXR = 4.6, CUT = 9 * SIG * SIG, S2 = 2 * SIG * SIG;
             const DUR = 1600, GROW = 420, n = dots.length / 4;
             const ease = (t) => 1 - Math.pow(1 - t, 3);
             let start = 0, running = false;
@@ -100,7 +100,7 @@
                         if (q < CUT) {
                             const f = lens.s * Math.exp(-q / S2);
                             r = Math.min(r * (1 + AMP * f), MAXR);
-                            x += dx * 0.18 * f; y += dy * 0.18 * f;
+                            x += dx * 0.28 * f; y += dy * 0.28 * f;
                         }
                     }
                     if (r < 0.15) continue;
