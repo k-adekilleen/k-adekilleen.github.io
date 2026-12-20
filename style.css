@@ -110,3 +110,11 @@ main { position: relative; z-index: 1; flex: 1; display: grid; grid-template-col
     .proj-desc, .org { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Develop-in: with JS on, the printed object starts hidden and its dots grow in (main.js).
+   If the script never runs, the image still appears after a short delay. */
+.js .plate:not(.developed) { visibility: hidden; animation: plate-fallback 0s linear 2.5s forwards; }
+.js .plate.developed { transition: opacity .35s ease; }
+@keyframes plate-fallback { to { visibility: visible; } }
+.plate-ink { position: absolute; pointer-events: none; z-index: 0; }
+@media (prefers-reduced-motion: reduce) { .js .plate:not(.developed) { visibility: visible; animation: none; } }
