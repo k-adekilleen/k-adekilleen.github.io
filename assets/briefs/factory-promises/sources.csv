@@ -1,0 +1,66 @@
+event,claim,value,url,page_date,check
+Fort Bliss expansion,BRAC 2005 recommendation published,2005-05,https://www.govinfo.gov/content/pkg/FR-2005-05-16/html/05-9749.htm,2005-05-16,Page
+Fort Bliss expansion,direct jobs gained (military + civilian),11501,https://www.everycrsreport.com/reports/RL34709.html,2011-01-18,Page (Table 1; 20385 with indirect)
+Fort Bliss expansion,opening month,2008-01,,,"No source found; approximate, not used in the analysis"
+Redstone Arsenal growth,jobs moving to Redstone,4700,https://news.clearancejobs.com/2011/03/23/reaping-the-benefits-of-brac-in-huntsville/,2011-03-23,Page (page says 'are moving')
+Redstone Arsenal growth,opening month,2009-01,,,"No source found; approximate, not used in the analysis"
+Fort Monmouth closure,BRAC 2005 recommendation to close,2005-05,https://www.govinfo.gov/content/pkg/FR-2005-05-16/html/05-9749.htm,2005-05-16,Page
+Fort Monmouth closure,direct jobs lost,-5272,https://www.everycrsreport.com/reports/RL34709.html,2011-01-18,Page (Table 1; -9736 with indirect)
+Brunswick naval air station closure,direct jobs lost,-3275,https://www.everycrsreport.com/reports/RL34709.html,2011-01-18,Page (Table 1; -7083 with indirect)
+Fort Stewart brigade,Army announces new brigade at Fort Stewart,2007-12-19,https://www.army.mil/article/6676/army_announces_stationing_decisions,2007-12-19,Page
+Fort Stewart brigade,soldiers and family members expected,10000,https://www.georgiatrend.com/2010/07/01/liberty-county-making-adjustments/,2010-07-01,Page (people not jobs)
+Fort Stewart brigade,brigade halted,2009-06-02,https://www.army.mil/article/22064/fort_stewart_not_getting_5th_bct,2009-06-03,Page
+Fort Stewart brigade,community investment before reversal (mayor),$450 million,https://www.nbcnews.com/id/wbna32624150,2009-08-31,Page
+Volkswagen Chattanooga,announced with about 2000 jobs,2008-07-15,https://www.timesfreepress.com/news/2024/jan/01/looking-back-on-volkswagens-2008-announcement/,2024-01-01,Page (caption; body paywalled)
+Volkswagen Chattanooga,grand opening,2011-05-24,https://www.industryweek.com/global-economy/volkswagen-opens-new-plant-tennessee,2011-06-02,Page
+Boeing South Carolina,second 787 line to North Charleston,2009-10-28,https://boeing.mediaroom.com/2009-10-28-Boeing-to-Place-Second-787-Assembly-Line-in-North-Charleston-SC,2009-10-28,Page
+Boeing South Carolina,jobs expected,3800,https://enr.com/articles/23174-boeing-co-picks-north-charleston-site-for-2nd-dreamliner-plant,2009-12-01,Page
+Boeing South Carolina,final assembly building opened,2011-06-10,https://boeing.mediaroom.com/2011-06-10-Boeing-Opens-New-South-Carolina-787-Final-Assembly-Building,2011-06-10,Page
+Tesla Nevada,Nevada picked; about 6500 direct jobs,2014-09-04,https://www.upi.com/Business_News/2014/09/04/Tesla-Gigafactory-to-be-built-in-Nevada/9341409878782/,2014-09-04,Page
+Tesla Nevada,grand opening,2016-07-29,https://en.wikipedia.org/wiki/Giga_Nevada,,Page (Wikipedia)
+Amazon HQ2 Queens,25000 jobs planned; cancelled (Thursday),2019-02-14,https://abc7ny.com/politics/amazon-cancels-plans-to-build-headquarters-in-nyc/5138596/,2019-02-15,Page
+Amazon HQ2 Arlington,first employees move in,2023-05-22,https://commercialobserver.com/2023/05/amazons-hq2-opens-for-business/,2023-05-22,Page
+Amazon HQ2 Arlington,employees at HQ2; no qualifying jobs added in 2025,8500,https://virginiabusiness.com/amazons-hq2-hiring-stalled-in-2025/,2026-04-01,Page ('nearly 8500')
+Toyota Mazda Huntsville,site chosen; up to 4000 jobs,2018-01-10,https://www.huntsvilleal.gov/?p=39862,2018-01-10,Page
+Toyota Mazda Huntsville,production start,2021-09-30,https://pressroom.toyota.com/mazda-toyota-manufacturing-begins-production-on-2022-corolla-cross/,2021-09-30,Page
+Foxconn Wisconsin,13000 jobs promised; nearly $3 billion in credits,2017,https://www.wpr.org/economy/foxconn-qualifies-third-round-state-subsidies-scaled-down-development,2023-12-11,Page
+Foxconn Wisconsin,employees in Racine County,more than 1000,https://www.wpr.org/economy/foxconn-says-it-plans-to-add-700-jobs-in-mount-pleasant-by-mid-2027,2026-09-23,Page
+TSMC Arizona,announced; 1600 jobs; production targeted 2024,2020-05-14,https://techcrunch.com/2020/05/14/tsmc-to-build-a-12-billion-advanced-semiconductor-plant-in-arizona-with-u-s-government-support,2020-05-14,Page
+TSMC Arizona,producing 4nm chips (began 'in recent weeks'),2025-01,https://www.voanews.com/a/taiwan-chipmaker-starts-making-4-nanometer-chips-in-us-official-says/7933080.html,2025-01-10,Page
+Tesla Texas,Travis County chosen; at least 5000 jobs,2020-07-22,https://gov.texas.gov/news/post/governor-abbott-welcomes-tesla-to-texas,2020-07-22,Page
+Tesla Texas,opening (Cyber Rodeo),2022-04-07,https://fortune.com/2022/04/07/tesla-cyber-rodeo-texas-austin-gigafactory-elon-musk/,2022-04-07,Page
+Tesla Texas,Travis County headcount 2025 (down from 21191),16506,https://driveteslacanada.ca/news/tesla-giga-texas-employment-drops-by-nearly-5000-workers-in-2025/,2026-04-03,Page
+Intel Ohio,announced; 3000 company jobs,2022-01-21,https://www.pbs.org/newshour/nation/intel-invests-20-billion-to-build-ohio-computer-chip-facility,2022-01-21,Page
+Intel Ohio,first fab was due 2025; now 2030 or 2031,delayed,https://www.cnbc.com/2026/10/21/intel-hits-construction-milestone-at-delayed-ohio-chip-fab-.html,2026-10-21,Page
+Apple Research Triangle,3000 jobs in Wake County,2021-04-26,https://www.commerce.nc.gov/news/press-releases/2021/04/26/governor-cooper-announces-apple-will-create-3000-jobs-wake-county,2021-04-26,Page
+Apple Research Triangle,campus paused; timeline extended four years,delayed,https://www.macrumors.com/2024/06/24/apple-north-carolina-campus-paused/,2024-06-24,Page
+Ford BlueOval City,about 6000 jobs,2021-09-27,https://insideevs.com/news/536752/ford-massive-investments-tennessee-kentucky/,2021-09-27,Page
+Ford BlueOval City,now gas trucks from 2029 (four years behind schedule),delayed,https://www.newschannel5.com/news/state/tennessee/cheatham-county/tennessee-may-renegotiate-ford-incentives-after-blue-oval-city-production-changes-to-gas-powered-trucks,2025-12,Page
+BlueOval SK Kentucky,about 5000 jobs,2021-09-29,https://www.fromtheroad.ford.com/us/en/articles/2021/ford--sk-innovation-add-5-000-jobs-in-kentucky,2021-09-29,Page
+BlueOval SK Kentucky,production starts; 1450 of 5000 jobs filled,2025-08-19,https://spectrumnews1.com/ky/louisville/news/2025/08/19/battery-production-blueoval-sk,2025-08-19,Page
+BlueOval SK Kentucky,joint venture ends; all Kentucky BlueOval SK positions ending,2025-12,https://spectrumnews1.com/ky/louisville/news/2025/12/16/blueoval-sk-split-workers-kentucky,2025-12-16,Page
+BlueOval SK Kentucky,plant closed; entire workforce laid off,0,https://www.wkyufm.org/news/2026-02-09/a-kentucky-town-bet-big-on-fords-ev-strategy-then-the-battery-plant-closed,2026-02-09,Page
+Texas Instruments Sherman,announced Nov. 17; 3000 jobs,2021-11-17,https://siteselection.com/how-texas-cashed-in-on-chips/,2022-04-20,Page
+Texas Instruments Sherman,first fab in production,2025-12,https://www.ti.com/about-ti/newsroom/company-blog/the-future-starts-with-the-first-our-newest-300mm-wafer-fab-is-in-production.html,2025-12-17,Page
+Samsung Taylor,over 2000 jobs; production targeted 2H 2024,2021-11-23,https://gov.texas.gov/news/post/governor-abbott-announces-new-17-billion-samsung-manufacturing-facility-in-taylor,2021-11-23,Page
+Samsung Taylor,full-scale mass production planned for 2027,delayed,https://www.sammobile.com/news/samsung-taylor-texas-jobs-hiring-ramps-up-as-production-progresses/,2026-09-26,Page
+Toyota North Carolina,1750 jobs,2021-12,https://edpnc.com/news/toyota-ev-battery/,2021-12-07,Page
+Toyota North Carolina,production launch; more than 2500 workers,2025-11-12,https://www.carolinajournal.com/toyota-opens-first-us-electric-battery-plant-in-north-carolina/,2025-11-12,Page
+Rivian Georgia,about 7500 jobs,2021-12-16,https://gov.georgia.gov/press-releases/2021-12-16/gov-kemp-welcomes-rivian-single-largest-economic-development-project,2021-12-16,Page
+Rivian Georgia,paused March 2024; production now 2028,delayed,https://www.ajc.com/business/2026/08/rivian-says-construction-progressing-well-at-5b-georgia-factory-site/,2026-08-05,Page
+VinFast and Wolfspeed,VinFast 7500 jobs,2022-03-29,https://www.commerce.nc.gov/news/press-releases/governor-cooper-announces-vinfast-automotive-selects-north-carolina-electric,2022-03-29,Page
+VinFast and Wolfspeed,Wolfspeed more than 1800 jobs (1802 in grant),2022-09-09,https://www.commerce.nc.gov/news/press-releases/2022/09/09/governor-cooper-announces-wolfspeed-selects-north-carolina-445-acre-manufacturing-campus,2022-09-09,Page
+VinFast and Wolfspeed,VinFast plan cut to 1400 workers; production 2028,shrunk,https://www.electrive.com/2026/03/19/vinfast-plans-significantly-smaller-us-factory/,2026-03-19,Page
+Hyundai Metaplant,announced; 8100 jobs (now at least 8500),2022-05-20,https://www.georgia.org/hyundai,,Page
+Hyundai Metaplant,first EV for sale off the line,2024-10,https://www.gpb.org/news/2024/10/08/hyundai-has-begun-producing-electric-suvs-at-its-76-billion-plant-in-georgia,2024-10-08,Page
+Hyundai Metaplant,employment across eight companies on site; 8500 by 2031,4420,https://gcn.com/hyundai-metaplant-hits-420-jobs-hybrid/22345/,2026-10-11,Page
+Panasonic Kansas,up to 4000 jobs,2022-07-13,https://moran.senate.gov/public/index.cfm/2022/7/sen-moran-state-leadership-announce-historic-economic-development-project-for-kansas,2022-07-13,Page
+Panasonic Kansas,grand opening; about 1000 hired,2025-07-14,https://www.kansascommerce.gov/2025/07/governor-kelly-celebrates-grand-opening-of-panasonic-ev-battery-manufacturing-facility-in-de-soto/,2025-07-14,Page
+Micron Idaho,2000 jobs at the facility,2022-09-01,https://www.theregister.com/2022/09/01/micron_memory_fab/,2022-09-01,Page
+Micron New York,approximately 9000 Micron jobs,2022-10-04,https://investors.micron.com/news/press-release/2022/Micron-Announces-Historic-Investment-of-up-to-100-Billion-to-Build-Megafab-in-Central-New-York-10-04-2022/default.aspx,2022-10-04,Page
+Micron New York,first fab construction shifted to 2026; foundations July 2026,delayed,https://www.enr.com/articles/63307-foundation-work-begins-on-microns-100b-new-york-semiconductor-megafab,2026-07-13,Page (no operating date on page)
+Space Command to Huntsville,Redstone picked as preferred HQ,2021-01-13,https://www.military.com/daily-news/2021/01/13/rocket-city-picked-home-of-new-space-command-headquarters.html,2021-01-13,Page
+Space Command to Huntsville,kept in Colorado in 2023; moved to Alabama 2025-09-02,delayed,https://www.yahoo.com/news/articles/trump-announcement-department-defense-124410022.html,2025-09-02,Page
+Space Command to Huntsville,about 1400 jobs over five years,1400,https://www.huntsvilleal.gov/u-s-space-command-headquarters-is-moving-to-huntsville/,2025-09-02,Page
+Scout Motors,4000 or more jobs (announced Friday),2023-03-03,https://www.southcarolinapublicradio.org/sc-news/2023-03-06/scout-motors-picks-south-carolina-for-new-2b-ev-plant,2023-03-06,Page
+Scout Motors,900 hired in South Carolina; production vehicles by 2027,900,https://www.foxcarolina.com/2026/11/13/scout-motors-offers-look-inside-blythewood-plant-construction-nears-final-stage/,2026-11-12,Page
