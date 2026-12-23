@@ -84,11 +84,11 @@ A chart is a block that starts with ` ```chart ` and holds JSON. Every chart nee
 | `bars` | comparing amounts | `label`, `text`, `value` |
 | `pairs` | two values per item (add `key`: two names) | `label`, `text`, `a`, `b` |
 | `scatter` | two measures for many items (`diagonal`: draw the line where they agree) | `points` with `label`, `x`, `y`, plus `show`, `side` and `minor` for name labels |
-| `intervals` | estimates with uncertainty, many rows (add `column`) | `label`, `text`, `value`, `from`, `to` |
+| `intervals` | estimates with uncertainty, many rows (add `column`), or predictions against results (add `key`: two names) | `label`, `text`, `value`, `from`, `to`, plus `actual` for a result. `"long_names": true` makes room for wide labels |
 | `timeline` | dated events of two kinds (add `key`) | `label`, `text`, `value` (year), `open` |
 | `field` | one dot per unit | no rows: `id`, `total`, `inked`, `columns`, `columns_phone`, `key`, `alt` |
 | `lines` | change over time, one small panel each | `label`, `text`, `values`, with `x` labels and a `y` range |
-| `track` | distances between cars | `label`, `text`, `value`, `ghost`, with `car` length |
+| `track` | distances between cars | `label`, `text`, `value`, `ghost`, `side`, with `car` length |
 | `map` | places | `image`, `alt` and `points` with `label`, `text`, `left`, `top` (percent), `side` |
 
 List tick labels in `minor` to hide them on phones. `axis` holds `min`, `max`, `ticks` as `[value, "label"]` pairs, and `"log": true` for a log scale. A scatter chart uses `x` and `y` in place of `axis`, each with a `name`, and needs `alt` text.

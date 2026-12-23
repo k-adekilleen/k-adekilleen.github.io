@@ -59,9 +59,9 @@ main.brief-main { display: block; padding: 32px 0 64px; }
 .tick.at-end { transform: translateX(-100%); }
 .scatter { height: clamp(400px, 44vw, 580px); }
 .scatter > .dot { transform: translate(-50%, 50%); width: 11px; height: 11px; }
-.scatter .name { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 14px; }
-.name.right { left: 15px; }
-.name.left { right: 15px; }
+.scatter .name { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 14px; background: var(--paper); padding: 0 3px; }
+.name.right { left: 12px; }
+.name.left { right: 12px; }
 .ytick { position: absolute; left: 0; transform: translateY(50%); background: var(--paper); padding-right: 6px; font-size: 13px; color: var(--ink-2); }
 .brief .axis-name { font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
 .brief .axis-name.end { text-align: right; margin: 2px 0 0; }
@@ -83,6 +83,8 @@ main.brief-main { display: block; padding: 32px 0 64px; }
 .thin .track { height: 23px; }
 .thin .track .dot { width: 9px; height: 9px; }
 .thin-grid { position: absolute; top: 23px; bottom: 0; left: 108px; right: 70px; }
+.long-names .thin { grid-template-columns: 200px minmax(0, 1fr) 58px; line-height: 28px; }
+.long-names .thin-grid { left: 212px; }
 
 /* One dot per unit */
 .field svg { display: block; width: 100%; height: auto; }
@@ -148,4 +150,9 @@ main.brief-main { display: block; padding: 32px 0 64px; }
     .racer .name, .map .name { font-size: 13px; }
     .thin { grid-template-columns: 84px minmax(0, 1fr) 46px; gap: 10px; }
     .thin-grid { left: 94px; right: 56px; }
+    .long-names .thin { grid-template-columns: minmax(0, 1fr) 52px; column-gap: 10px; line-height: 22px; }
+    .long-names .thin > :first-child { grid-column: 1 / -1; padding-top: 6px; }
+    .long-names .thin > span:first-child:empty { display: none; }
+    .long-names .thin.head > :nth-child(2) { grid-column: 1; }
+    .long-names .thin-grid { left: 0; right: 62px; }
 }
