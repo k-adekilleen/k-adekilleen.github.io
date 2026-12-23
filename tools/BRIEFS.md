@@ -25,13 +25,20 @@ Aim for 600 to 900 words and five to seven visuals.
 
 ## How it should read
 
-Kade's note on the first drafts was that they sounded amateur and machine-written. So:
-
 - Start from the actual study, its argument and its odd findings, not from a summary of the topic.
 - Say what surprised, failed or had to be corrected. Answer the objection a skeptical reader would raise.
 - Mix long and short sentences. No runs of short paired sentences, no slogans at the end of a section, no lists of three for rhythm, no em dashes.
 - Never invent a feeling, a memory or an opinion for the author. If a line needs one, flag it.
 - Open each cited page and check that the number is really there.
+
+## How it should look
+
+- Opening: words on the left, one large ink picture on the right, then the main chart across the full page.
+- One object per page, cut out from its background, that a reader recognizes at a glance (a tank, a race car). A full-width photo further down works when it is dark and simple. Cluttered photos turn to mush in halftone.
+- Only the site's colors: navy ink on pale blue, with the paler blues for everything secondary. No second accent.
+- Every chart should be a different kind, and at least one should turn the main number into something you can picture: dots for drones, cars on a track drawn to scale.
+- Chart titles are plain statements. Labels sit next to the data. Captions give the unit, the direction and anything a reader could misread.
+- Check at 1360 and 390 pixels wide: no label collisions, no cut-off names, no sideways scrolling.
 
 ## Format
 
