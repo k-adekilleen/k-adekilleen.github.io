@@ -4,7 +4,7 @@ Each page in `briefs/` is built from one text file. The repo is public, so keep 
 
 ## Steps
 
-1. Collect the notes, data and links for the topic.
+1. Find the current version of the study. Check every branch and the status line in its README, and stop if a draft is marked as not for circulation. Then collect the notes, data and links.
 2. Write the draft in the format below. Put anything unconfirmed in double brackets, like `[[find a source for this price]]`. It shows up highlighted in the preview.
 3. Preview: `python3 tools/build_brief.py DRAFT.md --preview /tmp/preview`
 4. Edit until the page is approved and every `CHECK:` line is gone.
@@ -18,7 +18,7 @@ To change a published page, edit its draft and publish again.
 - A title that states the finding, not the topic.
 - An opening of two paragraphs with the finding in it, a printed-ink picture beside it, and the most important chart full width below.
 - Four or five sections. Use a chart wherever the numbers carry the point, and don't repeat in words what the chart already shows.
-- Margin notes: Method, Biggest caveat, Full paper.
+- Margin notes: Method, Biggest caveat, and Full paper only when a paper with the same argument exists. Otherwise say the page stands alone.
 - A public, linked source for every outside number.
 
 Aim for 600 to 900 words and five to seven visuals.
