@@ -131,15 +131,24 @@ def scatter_chart(c):
 
 
 def intervals_chart(c):
-    """One thin row per item: a dot for the estimate, a line for its uncertainty."""
+    """One thin row per item: a dot for the estimate, a line for its uncertainty.
+    With `actual` on the rows, the estimate becomes an open dot and the solid one is what happened."""
     pos, out = scale(c['axis']), []
     for r in c['rows']:
         a, b = pos(r['from']), pos(r['to'])
+        dots = f'<b class="dot" style="left:{pos(r["value"])}%"></b>'
+        if 'actual' in r:
+            dots = f'<b class="dot open" style="left:{pos(r["value"])}%"></b><b class="dot" style="left:{pos(r["actual"])}%"></b>'
         out.append(f'<div class="thin"><span>{html.escape(r["label"])}</span><div class="track"><i class="link" style="left:{a}%;width:{round(b - a, 2)}%"></i>'
-                   f'<b class="dot" style="left:{pos(r["value"])}%"></b></div><span class="value">{html.escape(r["text"])}</span></div>')
+                   f'{dots}</div><span class="value">{html.escape(r["text"])}</span></div>')
     grid, ticks = x_axis(c['axis'], pos)
     head = f'<div class="thin head"><span></span><span></span><span class="value">{html.escape(c["column"])}</span></div>'
-    return (f'<div class="plot thins">{head}<div class="thin-grid">{grid}</div>{"".join(out)}</div><div class="thin"><span></span>{ticks}<span></span></div>')
+    key = ''
+    if 'key' in c:
+        key = (f'<p class="key"><span><b class="dot open"></b>{html.escape(c["key"][0])}</span>'
+               f'<span><b class="dot"></b>{html.escape(c["key"][1])}</span></p>')
+    body = (f'{key}<div class="plot thins">{head}<div class="thin-grid">{grid}</div>{"".join(out)}</div><div class="thin"><span></span>{ticks}<span></span></div>')
+    return f'<div class="long-names">{body}</div>' if c.get('long_names') else body
 
 
 def field_chart(c):
@@ -166,7 +175,7 @@ def track_chart(c):
     pos, out = scale(c['axis']), ''
     length = round(c['car'] / (c['axis']['max'] - c['axis']['min']) * 100, 2)
     for r in c['rows']:
-        side = 'right' if r['value'] < 0 or r.get('ghost') else 'left'
+        side = r.get('side') or ('right' if r['value'] < 0 or r.get('ghost') else 'left')
         out += (f'<div class="lane"><span class="racer {side}{" ghost" if r.get("ghost") else ""}" style="left:{pos(r["value"])}%;width:{length}%">'
                 f'<svg viewBox="0 0 56 20" aria-hidden="true">{CAR}</svg><span class="name">{html.escape(r["label"])} <em>{html.escape(r["text"])}</em></span></span></div>')
     grid, ticks = x_axis(c['axis'], pos)
