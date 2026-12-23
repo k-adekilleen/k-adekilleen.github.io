@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://kadekilleen.com'
-CSS_VERSION = '48'
+CSS_VERSION = '49'
 
 
 # ---------- reading ----------
@@ -196,7 +196,7 @@ def lines_chart(c):
         out += (f'<div class="panel"><p><span>{html.escape(r["label"])}</span><span class="value">{html.escape(r["text"])}</span></p>'
                 f'<div class="panel-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="zero" d="M0 {zero}H100"/>{ghosts}<path d="{path(r["values"])}"/></svg>'
                 f'<b class="dot" style="left:100%;bottom:{last}%"></b></div><div class="panel-x"><span>{xs[0]}</span><span>{xs[-1]}</span></div></div>')
-    return f'<div class="panels">{out}</div>'
+    return f'<div class="panels{" pair" if len(c["rows"]) == 2 else ""}">{out}</div>'
 
 
 def map_chart(c, folder):

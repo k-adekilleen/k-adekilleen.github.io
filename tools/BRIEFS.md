@@ -83,7 +83,7 @@ A chart is a block that starts with ` ```chart ` and holds JSON. Every chart nee
 | `range` | low to high estimates | `label`, `text`, `from`, `to` |
 | `bars` | comparing amounts | `label`, `text`, `value` |
 | `pairs` | two values per item (add `key`: two names) | `label`, `text`, `a`, `b` |
-| `scatter` | two measures for many items (`diagonal`: draw the line where they agree) | `points` with `label`, `x`, `y`, plus `show`, `side` and `minor` for name labels |
+| `scatter` | two measures for many items (`diagonal`: draw the line where they agree) | `points` with `label`, `x`, `y`, plus `show`, `side` (`left`, `right` or `above`) and `minor` for name labels |
 | `intervals` | estimates with uncertainty, many rows (add `column`), or predictions against results (add `key`: two names) | `label`, `text`, `value`, `from`, `to`, plus `actual` for a result. `"long_names": true` makes room for wide labels |
 | `timeline` | dated events of two kinds (add `key`) | `label`, `text`, `value` (year), `open` |
 | `field` | one dot per unit | no rows: `id`, `total`, `inked`, `columns`, `columns_phone`, `key`, `alt` |
