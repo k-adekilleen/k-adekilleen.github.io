@@ -16,12 +16,22 @@ To change a published page, edit its draft and publish again.
 ## What goes in a brief
 
 - A title that states the finding, not the topic.
-- An opening of two short paragraphs (the question, then the answer) and the most important chart.
-- Three or four sections of two to four short paragraphs, with a chart wherever the numbers carry the point.
+- An opening of two paragraphs with the finding in it, a printed-ink picture beside it, and the most important chart full width below.
+- Four or five sections. Use a chart wherever the numbers carry the point, and don't repeat in words what the chart already shows.
 - Margin notes: Method, Biggest caveat, Full paper.
 - A public, linked source for every outside number.
 
-Aim for 400 to 700 words.
+Aim for 600 to 900 words and five to seven visuals.
+
+## How it should read
+
+Kade's note on the first drafts was that they sounded amateur and machine-written. So:
+
+- Start from the actual study, its argument and its odd findings, not from a summary of the topic.
+- Say what surprised, failed or had to be corrected. Answer the objection a skeptical reader would raise.
+- Mix long and short sentences. No runs of short paired sentences, no slogans at the end of a section, no lists of three for rhythm, no em dashes.
+- Never invent a feeling, a memory or an opinion for the author. If a line needs one, flag it.
+- Open each cited page and check that the number is really there.
 
 ## Format
 
@@ -47,6 +57,16 @@ Aim for 400 to 700 words.
 
 The numbered source list always goes last.
 
+## Pictures
+
+    ![Description for screen readers](tank.png) Caption, with the photo credit and license.
+
+Put the PNG in `assets/SLUG/` next to the draft. The first one before any section heading becomes the opening picture. Publishing copies the files to `assets/briefs/SLUG/`. Use photos in the public domain or under a license that allows changes, and make them with:
+
+    python3 tools/halftone.py photo.jpg out.png --cutout --width 1400
+
+`--cutout` removes the background (needs `pip install rembg onnxruntime`). Leave it off to print the whole photo.
+
 ## Charts
 
 A chart is a block that starts with ` ```chart ` and holds JSON. Every chart needs `type`, `title` and `caption`.
@@ -56,6 +76,12 @@ A chart is a block that starts with ` ```chart ` and holds JSON. Every chart nee
 | `range` | low to high estimates | `label`, `text`, `from`, `to` |
 | `bars` | comparing amounts | `label`, `text`, `value` |
 | `pairs` | two values per item (add `key`: two names) | `label`, `text`, `a`, `b` |
-| `scatter` | two measures for many items | `points` with `label`, `x`, `y`, plus `show`, `side` and `minor` for name labels |
+| `scatter` | two measures for many items (`diagonal`: draw the line where they agree) | `points` with `label`, `x`, `y`, plus `show`, `side` and `minor` for name labels |
+| `intervals` | estimates with uncertainty, many rows (add `column`) | `label`, `text`, `value`, `from`, `to` |
+| `timeline` | dated events of two kinds (add `key`) | `label`, `text`, `value` (year), `open` |
+| `field` | one dot per unit | no rows: `id`, `total`, `inked`, `columns`, `columns_phone`, `key`, `alt` |
+| `lines` | change over time, one small panel each | `label`, `text`, `values`, with `x` labels and a `y` range |
+| `track` | distances between cars | `label`, `text`, `value`, `ghost`, with `car` length |
+| `map` | places | `image`, `alt` and `points` with `label`, `text`, `left`, `top` (percent), `side` |
 
-`axis` holds `min`, `max`, `ticks` as `[value, "label"]` pairs, and `"log": true` for a log scale. A scatter chart uses `x` and `y` in place of `axis`, each with a `name`, and needs `alt` text.
+List tick labels in `minor` to hide them on phones. `axis` holds `min`, `max`, `ticks` as `[value, "label"]` pairs, and `"log": true` for a log scale. A scatter chart uses `x` and `y` in place of `axis`, each with a `name`, and needs `alt` text.
