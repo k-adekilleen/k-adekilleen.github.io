@@ -134,6 +134,27 @@
         else { img.addEventListener('load', develop, { once: true }); img.addEventListener('error', show, { once: true }); }
     }
 
+    // Recordings: a closer crop on phones, and play only while on screen and if motion is welcome.
+    document.querySelectorAll('.demo video').forEach((v) => {
+        if (v.dataset.phonePoster && matchMedia('(max-width: 600px)').matches) v.poster = v.dataset.phonePoster;
+        // Our own button sits under the picture, so controls never cover the captions in the recording.
+        const button = document.createElement('button');
+        button.type = 'button';
+        const label = () => { button.textContent = v.paused ? 'Play' : 'Pause'; };
+        let held = reduce;
+        button.addEventListener('click', () => { held = !v.paused; if (held) v.pause(); else v.play().catch(() => {}); });
+        v.addEventListener('play', label);
+        v.addEventListener('pause', label);
+        label();
+        v.removeAttribute('controls');
+        v.after(button);
+        if (!window.IntersectionObserver) return;
+        new IntersectionObserver(([e]) => {
+            if (!e.isIntersecting) v.pause();
+            else if (!held) v.play().catch(() => {});
+        }, { threshold: 0.4 }).observe(v);
+    });
+
     if (window.console && !window.__kkHello) {
         window.__kkHello = true;
         console.log('%cHello there.', 'font: 500 18px Georgia, serif; color: #141C45;');

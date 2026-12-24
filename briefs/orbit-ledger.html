@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit Ledger | Kade Killeen</title>
+    <meta name="author" content="Kade Killeen">
+    <meta name="theme-color" content="#D5DAEF">
+    <meta name="description" content="A tool that counts how often satellites and debris are predicted to pass close to each other, and who owns them.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Orbit Ledger">
+    <meta property="og:description" content="A tool that counts how often satellites and debris are predicted to pass close to each other, and who owns them.">
+    <meta property="og:url" content="https://kadekilleen.com/briefs/orbit-ledger">
+    <meta property="og:image" content="https://kadekilleen.com/assets/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Orbit Ledger">
+    <meta name="twitter:description" content="A tool that counts how often satellites and debris are predicted to pass close to each other, and who owns them.">
+    <meta name="twitter:image" content="https://kadekilleen.com/assets/og-card.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css?v=48">
+    <link rel="stylesheet" href="/brief.css?v=50">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-inner">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/about">About</a><a href="/projects" aria-current="page">Work</a><a href="/contact">Contact</a></nav></header>
+    <main id="main" class="brief-main">
+        <article class="brief">
+            <div class="brief-head">
+                    <a class="back" href="/projects">&larr; Work</a>
+                    <h1>Orbit Ledger</h1>
+                    <p class="brief-meta">Tool &middot; Space &middot; Updated December 2026</p>
+            </div>
+            <figure class="demo"><video controls muted loop playsinline preload="metadata" poster="/assets/briefs/orbit-ledger/recording.jpg" data-phone-poster="/assets/briefs/orbit-ledger/recording-phone.jpg" aria-label="Silent recording of the Orbit Ledger tool. It opens on a chart of predicted close passes by altitude and latitude, searches for a piece of Iridium 33 debris, opens one pass, and turns a globe that shows where the passes happen."><source src="/assets/briefs/orbit-ledger/recording-phone.mp4" type="video/mp4" media="(max-width: 600px)"><source src="/assets/briefs/orbit-ledger/recording.mp4" type="video/mp4"></video><figcaption>Predicted close passes, December 22 to 29, 2026. The example is a piece of debris from the satellite Iridium 33.</figcaption></figure>
+            <div class="brief-lede"><p>Orbit Ledger counts how often satellites and debris are predicted to pass within 5 km of each other, and who owns them. You can look up an operator or a single object and see every pass.</p><p>The recording shows the tool with the full data. The tool is not public yet.</p></div>
+            <div class="brief-body">
+                <div class="brief-text"><h2>What I found</h2><p>SpaceX has the most close passes because it runs about 64% of working satellites. Per satellite, it is not unusual.</p><p>The 20 dead objects with the most passes near other operators&rsquo; working satellites usually pass them between about 465 and 495 km up. That is where many Starlink satellites fly.</p><h2>What to keep in mind</h2><ul><li>This is one week of data, December 22 to 29, 2026. It does not show a trend.</li><li>Every pass is a prediction. Positions can be off by 1 km or more. A close pass does not mean two objects will hit.</li><li>The predictions do not include steering. Satellites that can move may avoid a pass.</li><li>Passes between two dead objects are undercounted, because I do not have orbit data for all of them.</li><li>About 3,200 objects have no confirmed owner.</li></ul><h2>Data</h2><p>The full set has 531,757 predicted passes. I calculated 492,565 of them from public orbit data from <a href="https://celestrak.org/" target="_blank" rel="noopener noreferrer">CelesTrak</a>. The other 39,192 come from CelesTrak&rsquo;s <a href="https://celestrak.org/SOCRATES/" target="_blank" rel="noopener noreferrer">SOCRATES</a> predictions. The opening view leaves out passes between satellites of the same operator.</p><p>Owner and size data come from <a href="https://planet4589.org/space/gcat/" target="_blank" rel="noopener noreferrer">GCAT</a> (J. McDowell, planet4589.org/space/gcat), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, and from CelesTrak.</p></div>
+            </div>
+        </article>
+    </main>
+    <footer class="site-footer">
+        <span>Austin, Texas</span>
+        <span class="footer-links"><a href="mailto:kadekilleen23@gmail.com">Email</a><a href="https://www.linkedin.com/in/kadekilleen" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </footer>
+    <script src="/main.js?v=48"></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "81fe6891e5014bb4a3623ca3ea781696"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

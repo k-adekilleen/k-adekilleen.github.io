@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Turn a research brief (one text file) into a page on the site.
+"""Turn one text file into a page on the site: an article, a study or a tool.
 
     python3 tools/build_brief.py DRAFT.md --preview OUT_DIR   build outside the site, flags allowed
     python3 tools/build_brief.py DRAFT.md --publish           write briefs/SLUG.html, then update
-                                                              the Projects list and sitemap.xml
+                                                              the Work list and sitemap.xml
 
 --publish refuses to run while the draft still holds a [[flag]], cites a source
-that isn't listed, or lists a source without a link. See tools/BRIEFS.md for the format.
+that isn't listed, lists a source without a link, or breaks a rule in tools/BRIEFS.md
+(margin notes, em dashes, a missing "What to keep in mind", an unknown type).
 """
 import argparse, datetime, html, json, math, re, shutil, struct, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://kadekilleen.com'
-CSS_VERSION = '49'
+CSS_VERSION = '50'
+TYPES = ('Tool', 'Article', 'Study')
+MAX_WORDS = 500
 
 
 # ---------- reading ----------
@@ -28,17 +31,19 @@ def parse(path):
         if line.strip():
             key, _, value = line.partition(':')
             meta[key.strip()] = value.strip()
-    for key in ('title', 'slug', 'date', 'topic', 'status', 'summary'):
+    for key in ('title', 'slug', 'date', 'type', 'topic', 'picture', 'summary'):
         if not meta.get(key):
             sys.exit(f'{path}: the header needs "{key}"')
     if not re.fullmatch(r'[a-z0-9-]+', meta['slug']):
         sys.exit(f'{path}: slug may only use a-z, 0-9 and hyphens')
+    if meta['type'] not in TYPES:
+        sys.exit(f'{path}: type must be one of {", ".join(TYPES)}')
     datetime.date.fromisoformat(meta['date'])
     return meta, m.group(2)
 
 
 def blocks(body):
-    """Yield (kind, value): h2, p, chart, image, note, sources."""
+    """Yield (kind, value): h2, p, list, chart, image, video, note, sources."""
     for part in re.split(r'(```chart\n.*?\n```)', body, flags=re.S):
         if part.startswith('```chart'):
             yield 'chart', json.loads(part[9:-4])
@@ -52,6 +57,10 @@ def blocks(body):
             elif chunk.startswith('> '):
                 label, _, words = ' '.join(l.lstrip('> ') for l in chunk.splitlines()).partition(':')
                 yield 'note', (label.strip(), words.strip())
+            elif chunk.startswith('- '):
+                yield 'list', [' '.join(i.split()) for i in re.split(r'\n?^- ', chunk, flags=re.M) if i.strip()]
+            elif m := re.match(r'!\[(.+?)\]\(([\w.-]+\.mp4)\)\s*(.*)', chunk, re.S):
+                yield 'video', (m.group(1), m.group(2), ' '.join(m.group(3).split()))
             elif m := re.match(r'!\[(.+?)\]\(([\w.-]+)\)\s*(.*)', chunk, re.S):
                 yield 'image', (m.group(1), m.group(2), ' '.join(m.group(3).split()))
             elif re.match(r'\d+\. ', chunk):
@@ -64,6 +73,7 @@ def inline(text):
     t = html.escape(text, quote=False).replace("'", '&rsquo;')
     t = re.sub(r'\[\[(.+?)\]\]', r'<mark class="flag">\1</mark>', t)
     t = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', t)
+    t = re.sub(r'\[([^\]]+)\]\((/[^)\s]*)\)', r'<a href="\2">\1</a>', t)
     t = re.sub(r'\s*\[(\d+)\]', r'<sup><a href="#source-\1" aria-label="Source \1">\1</a></sup>', t)
     t = re.sub(r'(?<![\w/="-])([A-Z]{1,3}-\d+\w*)(?![^<]*")', r'<span class="nowrap">\1</span>', t)  # keep T-90M on one line
     return re.sub(r'\*([^*]+)\*', r'<em>\1</em>', t)
@@ -221,48 +231,74 @@ def image(value, folder, source, cls="photo"):
             f'<figcaption>{inline(caption)}</figcaption></figure>')
 
 
+def video(value, folder, source):
+    """A silent recording. NAME.jpg is the still; NAME-phone.mp4 and NAME-phone.jpg are a closer crop for phones."""
+    alt, name, caption = value
+    stem = Path(name).stem
+    phone = (source / f'{stem}-phone.mp4').exists()
+    small = f'<source src="{folder}/{stem}-phone.mp4" type="video/mp4" media="(max-width: 600px)">' if phone else ''
+    attr = f' data-phone-poster="{folder}/{stem}-phone.jpg"' if phone else ''
+    return (f'<figure class="demo"><video controls muted loop playsinline preload="metadata" poster="{folder}/{stem}.jpg"{attr} aria-label="{html.escape(alt)}">'
+            f'{small}<source src="{folder}/{name}" type="video/mp4"></video><figcaption>{inline(caption)}</figcaption></figure>')
+
+
 # ---------- page ----------
+
+def month(meta, style):
+    return datetime.date.fromisoformat(meta['date']).strftime(style)
+
 
 def article(meta, body, source):
     folder = f'/assets/briefs/{meta["slug"]}'
     items = list(blocks(body))
-    first = next(i for i, (k, _) in enumerate(items) if k == 'h2')
+    first = next((i for i, (k, _) in enumerate(items) if k == 'h2'), len(items))
     opening, rest = items[:first], items[first:]
     lede = ''.join(f'<p>{inline(v)}</p>' for k, v in opening if k == 'p')
     cover = ''.join(image(v, folder, source, 'cover') for k, v in opening if k == 'image')
+    demo = ''.join(video(v, folder, source) for k, v in opening if k == 'video')
     hero = ''.join(chart(v, folder, hero=True) for k, v in opening if k == 'chart')
-    notes = ''.join(f'<div><dt>{inline(a)}</dt><dd>{inline(b)}</dd></div>' for k, v in items if k == 'note' for a, b in [v])
+    tool = ''
+    if meta.get('tool'):
+        tool = (f'<p class="open-tool"><a href="{html.escape(meta["tool"])}">Open the tool</a>'
+                '<span>Works best on a computer</span></p>')
     text, sources = [], []
     for k, v in rest:
         if k == 'h2':
             text.append(f'<h2>{inline(v)}</h2>')
         elif k == 'p':
             text.append(f'<p>{inline(v)}</p>')
+        elif k == 'list':
+            text.append('<ul>' + ''.join(f'<li>{inline(i)}</li>' for i in v) + '</ul>')
         elif k == 'chart':
             text.append(chart(v, folder))
         elif k == 'image':
             text.append(image(v, folder, source))
         elif k == 'sources':
             sources = v
-    src = ''.join(f'<li id="source-{i}">{inline(s)}</li>' for i, s in enumerate(sources, 1))
-    month = datetime.date.fromisoformat(meta['date']).strftime('%B %Y')
-    return f'''<article class="brief">
-            <div class="brief-open">
-                <div class="brief-lede">
-                    <a class="back" href="/projects">&larr; Projects</a>
+    src = ''
+    if sources:
+        src = '<h2>Sources</h2><ol class="sources">' + ''.join(f'<li id="source-{i}">{inline(s)}</li>' for i, s in enumerate(sources, 1)) + '</ol>'
+    head = f'''<a class="back" href="/projects">&larr; Work</a>
                     <h1>{inline(meta["title"])}</h1>
-                    {lede}
-                    <p class="brief-meta">{html.escape(meta["topic"])} &middot; {html.escape(meta["status"])} &middot; {month}</p>
-                </div>
-                {cover or hero}
+                    <p class="brief-meta">{meta["type"]} &middot; {html.escape(meta["topic"])} &middot; Updated {month(meta, "%B %Y")}</p>'''
+    if demo:
+        top = f'''<div class="brief-head">
+                    {head}
             </div>
-            {hero if cover else ''}
-            <div class="brief-body">
-                <div class="brief-text">{"".join(text)}
-                    <h2>Sources</h2>
-                    <ol class="sources">{src}</ol>
+            {demo}
+            <div class="brief-lede">{lede}{tool}</div>'''
+    else:
+        top = f'''<div class="brief-open">
+                <div class="brief-lede">
+                    {head}
+                    {lede}{tool}
                 </div>
-                <dl class="brief-notes">{notes}</dl>
+                {cover}
+            </div>'''
+    return f'''<article class="brief">
+            {top}{hero}
+            <div class="brief-body">
+                <div class="brief-text">{"".join(text)}{src}</div>
             </div>
         </article>'''
 
@@ -285,14 +321,13 @@ def page(meta, body, source):
 
 
 def listing(meta):
-    month = datetime.date.fromisoformat(meta['date']).strftime('%b %Y')
     return f'''<li data-brief="{meta["slug"]}">
-                    <span class="when">{month}</span>
-                    <div>
-                        <h2 class="proj-title"><a href="/briefs/{meta["slug"]}">{inline(meta["title"])}</a></h2>
-                        <p class="proj-desc">{inline(meta["summary"])}</p>
-                        <p class="proj-meta">{html.escape(meta["topic"])} &middot; {html.escape(meta["status"])}</p>
-                    </div>
+                    <a href="/briefs/{meta["slug"]}">
+                        <img src="/assets/briefs/{meta["slug"]}/{meta["picture"]}" alt="" width="104" height="72">
+                        <h2 class="work-title">{inline(meta["title"])}</h2>
+                        <p class="work-meta">{meta["type"]} &middot; {html.escape(meta["topic"])}</p>
+                        <p class="work-date">{month(meta, "%b %Y")}</p>
+                    </a>
                 </li>'''
 
 
@@ -304,11 +339,26 @@ def problems(meta, body):
     out += [f'source {n} is cited but not listed' for n in sorted(cited) if n > len(sources)]
     out += [f'source {i} is listed but never cited' for i in range(1, len(sources) + 1) if i not in cited]
     out += [f'source {i} has no link' for i, s in enumerate(sources, 1) if '](http' not in s]
+    kinds = list(blocks(full))
+    headings = [v for k, v in kinds if k == 'h2']
+    if any(k == 'note' for k, _ in kinds):
+        out.append('margin notes are not used: move what matters into "What to keep in mind"')
+    if '\u2014' in full + ' '.join(meta.values()):
+        out.append('em dash found: use a period or a comma')
+    if 'What to keep in mind' not in headings:
+        out.append('missing the section "What to keep in mind"')
+    words = sum(len(t.split()) for k, v in kinds if k in ('p', 'list') for t in ([v] if k == 'p' else v))
+    if words > MAX_WORDS:
+        out.append(f'{words} words of text: cut to {MAX_WORDS} or fewer')
     return out
 
 
 def publish(meta, body, source):
-    used = [v[1] for k, v in blocks(body) if k == 'image'] + [v['image'] for k, v in blocks(body) if k == 'chart' and v['type'] == 'map']
+    used = [meta['picture']] + [v[1] for k, v in blocks(body) if k == 'image'] + [v['image'] for k, v in blocks(body) if k == 'chart' and v['type'] == 'map']
+    for k, v in blocks(body):
+        if k == 'video':
+            stem = Path(v[1]).stem
+            used += [f'{stem}.mp4', f'{stem}.jpg'] + [f for f in (f'{stem}-phone.mp4', f'{stem}-phone.jpg') if (source / f).exists()]
     folder = ROOT / 'assets' / 'briefs' / meta['slug']
     if used:
         folder.mkdir(parents=True, exist_ok=True)
@@ -317,17 +367,15 @@ def publish(meta, body, source):
     (ROOT / 'briefs').mkdir(exist_ok=True)
     (ROOT / 'briefs' / f'{meta["slug"]}.html').write_text(page(meta, body, source), encoding='utf-8')
 
-    # Projects list: replace this brief's entry (or the placeholder it names), else add it on top.
+    # Work list: replace this page's row, else add it on top.
     path = ROOT / 'projects.html'
     text = path.read_text(encoding='utf-8')
     entries = re.findall(r'<li\b.*?</li>', text, flags=re.S)
     old = next((e for e in entries if f'data-brief="{meta["slug"]}"' in e), None)
-    if not old and meta.get('replaces'):
-        old = next((e for e in entries if meta['replaces'] in e), None)
     if old:
         text = text.replace(old, listing(meta), 1)
     else:
-        text = text.replace('<ul class="projects">', f'<ul class="projects">\n                {listing(meta)}', 1)
+        text = text.replace('<ul class="work">', f'<ul class="work">\n                {listing(meta)}', 1)
     path.write_text(text, encoding='utf-8')
 
     path = ROOT / 'sitemap.xml'
