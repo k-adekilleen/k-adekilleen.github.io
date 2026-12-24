@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://kadekilleen.com'
-CSS_VERSION = '51'
+CSS_VERSION = '52'
 TYPES = ('Tool', 'Article', 'Study')
 MAX_WORDS = 500
 
