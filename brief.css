@@ -24,8 +24,16 @@ main.brief-main { display: block; padding: 32px 0 64px; }
 .demo figcaption { margin-top: 10px; }
 .demo button { float: right; margin: 8px 0 0 16px; padding: 4px 12px; font: 14px var(--sans); color: var(--ink); background: none; border: 1px solid var(--rule); cursor: pointer; }
 .demo button:hover { color: var(--hover); border-color: currentColor; }
-.demo + .brief-lede { max-width: 680px; margin-top: 32px; }
+.demo + .brief-lede { margin-top: 32px; }
 .demo ~ .brief-body { margin-top: 48px; }
+/* Under a recording the text sits in the middle, and grows with wide windows like the Work list does. */
+@media (min-width: 1001px) {
+    .demo ~ * { --u: clamp(1px, calc(100vw / 1360), 1.5px); width: calc(700 * var(--u)); max-width: 100%; margin-left: auto; margin-right: auto; }
+    .demo ~ .brief-lede { margin-top: calc(48 * var(--u)); }
+    .demo ~ .brief-lede > p, .demo ~ .brief-body .brief-text > p, .demo ~ .brief-body .brief-text > ul li { font-size: calc(21 * var(--u)); }
+    .demo ~ .brief-body .brief-text > h2 { font-size: calc(34 * var(--u)); }
+    .demo ~ .brief-body { grid-template-columns: minmax(0, 1fr); }
+}
 .open-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .brief .open-tool a { background: var(--ink); color: var(--paper); padding: 13px 22px; font-family: var(--sans); font-size: 15px; text-decoration: none; }
 .brief .open-tool a:hover { background: var(--hover); }
