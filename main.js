@@ -59,7 +59,7 @@
             ];
 
             // Overlay a canvas exactly on the image's drawn area; it stays after the
-            // develop-in so the loupe can redraw the dots under the cursor.
+            // develop-in, so the dots never jump.
             const parent = img.offsetParent || img.parentElement;
             const cv = document.createElement('canvas');
             cv.className = 'plate-ink';
@@ -89,58 +89,29 @@
             img.classList.add('inked');
             layout();
 
-            // Loupe: dots near the pointer swell and push gently outward.
-            const lens = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, s: 0, ts: 0 };
-            const SIG = 95, AMP = 1.5, MAXR = 4.6, CUT = 9 * SIG * SIG, S2 = 2 * SIG * SIG;
             const DUR = 1600, GROW = 420;
             const ease = (t) => 1 - Math.pow(1 - t, 3);
             let start = 0, running = false;
             const draw = (now) => {
                 if (!start) start = now;
                 const t = now - start;
-                lens.x += (lens.tx - lens.x) * 0.25; lens.y += (lens.ty - lens.y) * 0.25;
-                lens.s += (lens.ts - lens.s) * 0.12;
                 ctx.clearRect(0, 0, W, H);
-                const on = lens.s > 0.002;
                 for (const { color, dots } of inks) {
                     ctx.fillStyle = color;
                     ctx.beginPath();
                     for (let k = 0; k < dots.length; k += 4) {
                         const p = (t - dots[k + 3] * (DUR - GROW)) / GROW;
                         if (p <= 0) continue;
-                        let x = dots[k], y = dots[k + 1], r = dots[k + 2] * ease(Math.min(p, 1));
-                        if (on) {
-                            const dx = x - lens.x, dy = y - lens.y, q = dx * dx + dy * dy;
-                            if (q < CUT) {
-                                const f = lens.s * Math.exp(-q / S2);
-                                r = Math.min(r * (1 + AMP * f), MAXR);
-                                x += dx * 0.28 * f; y += dy * 0.28 * f;
-                            }
-                        }
+                        const x = dots[k], y = dots[k + 1], r = dots[k + 2] * ease(Math.min(p, 1));
                         if (r < 0.15) continue;
                         ctx.moveTo(x + r, y);
                         ctx.arc(x, y, r, 0, 6.2832);
                     }
                     ctx.fill();
                 }
-                const settling = Math.abs(lens.ts - lens.s) > 0.004 || Math.hypot(lens.tx - lens.x, lens.ty - lens.y) > 0.5;
-                if (t < DUR || settling) requestAnimationFrame(draw); else running = false;
+                if (t < DUR) requestAnimationFrame(draw); else running = false;
             };
             const kick = () => { if (!running) { running = true; requestAnimationFrame(draw); } };
-            const aim = (e) => {
-                const r = cv.getBoundingClientRect();
-                lens.tx = (e.clientX - r.left) / r.width * W;
-                lens.ty = (e.clientY - r.top) / r.height * H;
-                if (lens.s < 0.01) { lens.x = lens.tx; lens.y = lens.ty; }
-                lens.ts = 1; kick();
-            };
-            const release = () => { lens.ts = 0; kick(); };
-            cv.addEventListener('pointermove', aim);
-            cv.addEventListener('pointerdown', aim);
-            cv.addEventListener('pointerleave', release);
-            cv.addEventListener('pointercancel', release);
-            cv.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') release(); });
-
             let rt;
             window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); kick(); }, 120); });
             kick();
