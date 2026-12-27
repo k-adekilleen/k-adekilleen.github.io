@@ -93,6 +93,7 @@ main.objects { display: flex; flex-direction: column; justify-content: center; }
 
 /* Footer */
 .site-footer { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 14px; }
+.place { font: italic 400 14px var(--serif); color: #545D8A; }
 .footer-links { display: flex; gap: 24px; }
 .footer-links a:hover { color: var(--hover); }
 
