@@ -1,6 +1,6 @@
 # Topic pages
 
-The Work page shows three ongoing topics: Space (`space.html`), Modern war (`modern-war.html`) and Formula 1 (`f1.html`). Each is a page of charts with almost no writing.
+The Research page shows three ongoing topics: Space (`space.html`), Defense (`defense.html`) and F1 (`f1.html`). Each is a page of charts with almost no writing.
 
 ## How they are built
 

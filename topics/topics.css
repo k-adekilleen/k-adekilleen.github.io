@@ -1,4 +1,4 @@
-/* Topic pages: Space, Modern war, Formula 1. Full-width bands that swap the site's two blues.
+/* Topic pages: Space, Defense, F1. Full-width bands that swap the site's two blues.
    Every chart takes its colors from the band it sits in. */
 body.topic { display: block; padding: 0; }
 .topic main { display: block; }
@@ -67,7 +67,7 @@ body.topic { display: block; padding: 0; }
 .topic .demo video { display: block; width: 100%; height: auto; background: #05070f; }
 .topic .demo button { margin-top: 16px; min-height: 44px; padding: 0 20px; border: 1px solid var(--fg); background: none; color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; }
 
-/* Modern war */
+/* Defense */
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 48px 0 28px; }
 .tabs button { min-height: 44px; padding: 0 16px; border: 1px solid var(--fg); background: none; color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; }
 .tabs button[aria-pressed="true"] { background: var(--mark); border-color: var(--mark); color: #FFF; }
@@ -103,7 +103,7 @@ body.topic { display: block; padding: 0; }
 .fleet .stats b { font-family: var(--sans); font-size: 16px; line-height: 1.5; }
 .fleet .stats span { font-size: 13px; }
 
-/* Formula 1 */
+/* F1 */
 .track { position: relative; }
 .track > img { position: absolute; right: 0; bottom: 60px; width: min(40%, 540px); height: auto; pointer-events: none; }
 
