@@ -93,8 +93,12 @@ main.objects { display: flex; flex-direction: column; justify-content: center; }
 
 /* Footer */
 .site-footer { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 14px; }
-.texas { width: 25px; height: 24px; margin: -3px 0; align-self: center; fill: none; stroke: #545D8A; stroke-width: 4; stroke-linejoin: round; }
-.texas circle { fill: var(--accent); stroke: none; }
+.texas { display: flex; align-items: center; gap: 10px; align-self: center; margin: -8px; padding: 8px; color: #545D8A; cursor: default; }
+.texas svg { width: 25px; height: 24px; margin: -3px 0; fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; }
+.texas circle { fill: var(--accent); stroke: none; transform-origin: 67px 55px; transition: transform .25s; }
+.texas span { opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; }
+.texas:hover span { opacity: 1; transform: none; }
+.texas:hover circle { transform: scale(1.5); }
 .footer-links { display: flex; gap: 24px; }
 .footer-links a:hover { color: var(--hover); }
 
