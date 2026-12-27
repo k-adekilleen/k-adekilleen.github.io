@@ -103,7 +103,7 @@
     const BIGGEST = breakups[0].total / 5;
     breakups.forEach((b, i) => {
         const box = el('div');
-        $('#breakups').append(el('div', {}, box, el('p', { textContent: b.name }, el('small', { textContent: b.what }), el('small', { textContent: `${comma(b.left)} of ${comma(b.total)} left` }))));
+        $('#breakups').append(el('div', {}, box, el('p', { textContent: b.name }, el('small', { textContent: b.what }), el('small', { textContent: `${comma(b.left)} of ${comma(b.total)} still in orbit` }))));
         chart(box, `${b.name}: ${comma(b.total)} pieces, ${comma(b.left)} still in orbit`, (pen, w) => {
             const perRow = innerWidth <= 700 ? 2 : 5, tallest = breakups[Math.floor(i / perRow) * perRow].total / 5;
             const k = w / 2 * .98 / Math.sqrt(BIGGEST), h = 2 * k * Math.sqrt(tallest) + 6;

@@ -16,9 +16,10 @@
         $('#big-price').textContent = match.big[1]; $('#big-name').textContent = match.big[0];
         $('#small-price').textContent = match.small[1]; $('#small-name').textContent = match.small[0];
         $('#count').textContent = comma(match.count);
+        $('#count-name').textContent = `${match.small[0]}s at equal cost`;
         const sent = $('#sent');
         sent.hidden = !match.sent; sent.textContent = match.label;
-        $('#match-source').textContent = 'One dot each. ' + match.source;
+        $('#match-source').textContent = 'Sources: ' + match.source;
         field();
     };
     picker('#matchups', matchups.map((m) => m.tab), showMatch);

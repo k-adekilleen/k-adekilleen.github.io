@@ -14,14 +14,15 @@ body.topic { display: block; padding: 0; }
 
 .topic .site-header { padding-top: 40px; }
 .band .site-nav a { color: var(--sub); }
-.band .site-nav a:hover { color: var(--mark); }
+.band .site-nav a:hover { color: var(--fg); text-decoration-color: var(--mark); }
 .band .site-nav a[aria-current="page"] { color: var(--fg); text-decoration-color: var(--mark); }
 .topic h1 { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 1; letter-spacing: -.02em; margin-top: 8px; }
-.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 40px; margin-bottom: 36px; }
-.head h2 { font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.08; letter-spacing: -.01em; }
-.head p { font-size: 14px; color: var(--sub); }
+.head { margin-bottom: 36px; }
+.head h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+.head p { font-size: 15px; color: var(--sub); margin-top: 8px; }
+.open h1 + .head { margin: 28px 0 0; max-width: min(100%, 760px); }
 .source { margin-top: 24px; font-size: 13px; color: var(--sub); }
-.small-head { font-size: 14px; font-weight: 500; color: var(--sub); margin: 0 0 14px; }
+.small-head { font-size: 14px; font-weight: 500; color: var(--sub); margin: 0 0 14px; text-wrap: balance; }
 
 /* Picker on the left, charts on the right */
 .explore { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: clamp(32px, 7vw, 98px); margin-top: 36px; }
@@ -68,7 +69,7 @@ body.topic { display: block; padding: 0; }
 .topic .demo button { margin-top: 16px; min-height: 44px; padding: 0 20px; border: 1px solid var(--fg); background: none; color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; }
 
 /* Defense */
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 48px 0 28px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0; }
 .tabs button { min-height: 44px; padding: 0 16px; border: 1px solid var(--fg); background: none; color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; }
 .tabs button[aria-pressed="true"] { background: var(--mark); border-color: var(--mark); color: #FFF; }
 .versus-head { position: relative; }
@@ -117,6 +118,7 @@ body.topic { display: block; padding: 0; }
     .topic .site-header { padding-top: 24px; }
     .topic h1 { font-size: 52px; margin-top: 28px; }
     .head { margin-bottom: 24px; }
+    .tank { width: 21%; }
     .head h2 { font-size: 28px; }
     .explore { grid-template-columns: minmax(0, 1fr); row-gap: 28px; margin-top: 24px; }
     .picker { flex-direction: row; overflow-x: auto; gap: 2px; margin: 0 calc(-1 * var(--pad-x)); padding: 0 var(--pad-x); scrollbar-width: none; }

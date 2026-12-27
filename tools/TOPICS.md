@@ -13,7 +13,8 @@ The repo is public. Keep drafts and unapproved pages outside it, and preview cha
 
 ## Rules
 
-- Charts, not articles. Text is limited to a short title, a unit or key, and a source line.
+- Charts, not articles. Text is limited to a title, one line on how to read it, a key and a source line.
+- Titles read like figure titles in a paper: what is measured, for whom, over what years, and the unit or scale. No clever or vague titles.
 - The first chart is always one people can explore.
 - Vermilion marks the chosen or main data and links. Pictures are printed in navy and silver.
 - One recognizable object per picture, always sharp.
