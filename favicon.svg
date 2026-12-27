@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" fill="#141C45"/>
-  <g fill="none" stroke="#D5DAEF" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="square">
-    <path d="M5 12 16 5.5 27 12z"/>
-    <path d="M6 14.5h20M6 25h20M4 27.5h24"/>
-    <path d="M9 14.5V25M14 14.5V25M18 14.5V25M23 14.5V25"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#D93A12"/><g transform="translate(9 8.500) scale(.82)"><mask id="k"><path fill="#fff" d="M0 0H100V100H0Z"/><path id="c" d="M3.810 47H11.430V55L20 46.500L25 51.500L17 60L24.500 75.500L18 79.500L11.430 67V98H3.810Z" transform="translate(50 0)"/><path d="M3.810 47H11.430V55L20 46.500L25 51.500L17 60L24.500 75.500L18 79.500L11.430 67V98H3.810Z" transform="matrix(-1 0 0 1 50 0)"/></mask><path fill="#fff" d="M3 54C3 21 23 2 50 2C77 2 97 21 97 54L83.500 51C82.500 29 69 15.500 50 15.500C31 15.500 17.500 29 16.500 51Z"/><path fill="#fff" mask="url(#k)" d="M50 22C33 22 22.500 33 22.500 50V80L42 97H58L77.500 80V50C77.500 33 67 22 50 22Z"/></g></svg>
