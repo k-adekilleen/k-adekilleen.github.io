@@ -17,7 +17,6 @@
     const canvas = z => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); c.style.cssText = `position:absolute;pointer-events:none;z-index:${z}`; main.append(c); return c; };
     const place = (c, x, y, w, h) => { c.width = w * dpr; c.height = h * dpr; Object.assign(c.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, -x * dpr, -y * dpr); return g; };
     const ink = (g, color, list) => { g.fillStyle = color; g.beginPath(); for (const d of list) if (d.r > .15) { g.moveTo(d.x + d.r, d.y); g.arc(d.x, d.y, d.r, 0, 6.2832); } g.fill(); };
-    const mouse = { x: -999, y: -999 };
 
     // ---- The picture: read the dots back out of the printed PNGs ----
     const store = {};
@@ -37,14 +36,13 @@
         return { l, t, w: r - l, h: b - t, silver: screen(6.5, 45, (x, y) => { const room = 1 - box(navy, x, y); return room > .08 ? 1.25 * Math.min(1, box(silver, x, y) / room) : 0; }), navy: screen(6.2, 15, (x, y) => box(navy, x, y)) };
     })();
     let area, picG, picC = canvas(0), pic = { silver: [], navy: [] }, want = 'column', move = null, picBusy = false;
-    const fit = p => { const s = Math.min(area.w / p.w, area.h / p.h, .62), ox = area.x + (area.w - p.w * s) / 2, oy = area.y + area.h - p.h * s, f = d => ({ x: ox + (d.x - p.l) * s, y: oy + (d.y - p.t) * s, r: d.r * s }); return { silver: p.silver.map(f), navy: p.navy.map(f) }; };
+    const fit = p => { const s = Math.min(area.w / p.w, area.h / p.h, .62), ox = area.x + (area.w - p.w * s) / 2, oy = area.y + area.h - p.h * s, f = d => ({ x: ox + (d.x - p.l) * s, y: oy + (d.y - p.t) * s, r: d.r * s }); return { silver: p.silver.map(f), navy: p.navy.map(f), box: { x: ox, y: oy, w: p.w * s, h: p.h * s } }; };
     const drawPic = now => {
         picG.clearRect(area.x - 60, area.y - 60, area.w + 120, area.h + 120);
         let on = false;
         for (const [k, color] of [['silver', SILVER], ['navy', INK]]) {
             let list = pic[k];
             if (move) list = move[k].map(d => { const t = clamp((now - move.t0 - d.w) / 950), e = inOut(t), s = Math.sin(t * Math.PI) * d.s; if (t < 1) on = true; return { x: d.a.x + (d.b.x - d.a.x) * e + s, y: d.a.y + (d.b.y - d.a.y) * e - s * .5, r: d.a.r + (d.b.r - d.a.r) * e }; });
-            else if (Math.hypot(mouse.x - area.x - area.w / 2, mouse.y - area.y - area.h / 2) < area.h * .8) list = list.map(d => { const dx = d.x - mouse.x, dy = d.y - mouse.y, q = dx * dx + dy * dy; if (q > 16000) return d; const f = Math.exp(-q / 3200); return { x: d.x + dx * f * .22, y: d.y + dy * f * .22, r: d.r * (1 + .5 * f) }; });
             if (move) move['now' + k] = list;
             if (move && on) { picG.fillStyle = color; picG.beginPath(); for (const d of list) { const z = d.r * .89; picG.rect(d.x - z, d.y - z, z * 2, z * 2); } picG.fill(); } // squares while moving: far quicker, and too small to notice
             else ink(picG, color, list);
@@ -125,8 +123,6 @@
     let raf = 0, stir = true;
     const loop = now => { raf = 0; const a = picG && (move || stir || picBusy) && drawPic(now); picBusy = a; const b = G && drawWords(now); stir = false; if (a || b || move) run(); };
     const run = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    addEventListener('pointermove', e => { const b = main.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; stir = true; run(); });
-    document.addEventListener('pointerleave', () => { mouse.x = -999; stir = true; run(); });
 
     const start = async () => {
         slot.style.height = dotSize() * 16 + 'px';
@@ -138,6 +134,7 @@
     };
     // If anything fails, drop back to the plain heading and the printed image.
     start().then(() => {
+        if (window.webBehind) webBehind(main, () => (move ? move.to : pic).box);
         const pages = { '/about': 'helmet', '/research': 'mechanism', '/contact': 'lighthouse' }, order = ['column', ...Object.values(pages)];
         for (const link of document.querySelectorAll('.site-nav a')) {
             const name = pages[link.getAttribute('href')]; if (!name) continue;
