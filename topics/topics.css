@@ -22,7 +22,7 @@ body.topic { display: block; padding: 0; }
 .head p { font-size: 15px; color: var(--sub); margin-top: 8px; }
 .open h1 + .head { margin: 28px 0 0; max-width: min(100%, 760px); }
 .source { margin-top: 24px; font-size: 13px; color: var(--sub); }
-.small-head { font-size: 14px; font-weight: 500; color: var(--sub); margin: 0 0 14px; }
+.small-head { font-size: 14px; font-weight: 500; color: var(--sub); margin: 0 0 14px; text-wrap: balance; }
 
 /* Picker on the left, charts on the right */
 .explore { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: clamp(32px, 7vw, 98px); margin-top: 36px; }
@@ -118,6 +118,7 @@ body.topic { display: block; padding: 0; }
     .topic .site-header { padding-top: 24px; }
     .topic h1 { font-size: 52px; margin-top: 28px; }
     .head { margin-bottom: 24px; }
+    .tank { width: 21%; }
     .head h2 { font-size: 28px; }
     .explore { grid-template-columns: minmax(0, 1fr); row-gap: 28px; margin-top: 24px; }
     .picker { flex-direction: row; overflow-x: auto; gap: 2px; margin: 0 calc(-1 * var(--pad-x)); padding: 0 var(--pad-x); scrollbar-width: none; }
