@@ -49,19 +49,22 @@ a:hover { color: var(--hover); }
 
 /* Page grid: text on the left, the printed object on the right */
 main { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); column-gap: 48px; }
-.home { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+.home { grid-template-columns: auto minmax(0, 1fr); width: 100%; max-width: 1180px; margin: 0 auto; }
 .home-copy, .inner-copy { grid-column: 1; grid-row: 1; }
 .plate { grid-column: 2; grid-row: 1; align-self: end; justify-self: end; display: block; max-width: 100%; width: auto; object-fit: contain; object-position: right bottom; pointer-events: none; user-select: none; }
 .plate-about    { height: min(840px, calc(100svh - 110px)); }
 .plate-contact  { height: min(705px, calc(100svh - 190px)); margin-right: 70px; margin-bottom: 40px; }
 
-.plate-home     { height: min(548px, 59svh); margin-bottom: 44px; }
+.plate-home     { height: min(720px, 66svh); margin-bottom: 44px; }
 
 /* Home */
-.home-copy { align-self: end; padding: 48px 0 56px; max-width: 400px; font-family: var(--serif); }
+.home-copy { align-self: end; padding: 48px 0 56px; font-family: var(--serif); }
 .home-copy h1 { font-weight: 400; font-size: clamp(27px, 2.5vw, 33px); line-height: 1.2; letter-spacing: -.01em; }
 .home-copy p { margin-top: 8px; font-size: clamp(18px, 1.55vw, 20px); line-height: 1.4; color: var(--ink-2); text-wrap: balance; }
-.home-copy a { white-space: nowrap; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.home-copy a { white-space: nowrap; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-thickness .15s ease; }
+.home-copy a:hover, .home-copy a:focus-visible { text-decoration-thickness: 2px; } /* same weight as the menu */
+@media (min-width: 861px) { .home-copy p { white-space: nowrap; } }
+@media (min-width: 1320px) { .plate-home { margin-right: -60px; } } /* the picture has empty paper on its right */
 
 /* The picture hover (apart.js) */
 .plate-hit, .plate-parts, .part, .lamp { position: absolute; }
