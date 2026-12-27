@@ -107,7 +107,7 @@
         pairs.forEach((p, k) => p.forEach((b) => b.setAttribute('aria-pressed', k === i)));
         $('#ship').textContent = s.name;
         $('#ship-type').textContent = s.type;
-        $('#ship-length').textContent = s.metres + ' m';
+        $('#ship-length').textContent = (s.length || s.metres) + ' m';
         $('#ship-hit').textContent = s.hit;
     };
     showShip(0);

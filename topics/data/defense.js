@@ -18,7 +18,7 @@ const DATA = {
   ships: [
     {"name": "Moskva", "type": "Cruiser", "hit": "April 2022", "metres": 186.4, "by": "Missile", "x": 15.69, "y": 37.19},
     {"name": "Olenegorsky Gornyak", "type": "Landing ship", "hit": "August 2023", "metres": 112.5, "by": "Drone boat", "x": 71.71, "y": 47.27},
-    {"name": "Rostov-on-Don", "type": "Submarine", "hit": "September 2023", "metres": 73.8, "by": "Missile", "x": 36.34, "y": 47.45},
+    {"name": "Rostov-on-Don", "type": "Submarine", "hit": "September 2023", "metres": 73.8, "length": "about 74", "by": "Missile", "x": 36.34, "y": 47.45},
     {"name": "Ivanovets", "type": "Missile boat", "hit": "January 2024", "metres": 56, "by": "Drone boat", "x": 32.36, "y": 34.66},
     {"name": "Caesar Kunikov", "type": "Landing ship", "hit": "February 2024", "metres": 112.5, "by": "Drone boat", "x": 41.06, "y": 51.91},
     {"name": "Sergei Kotov", "type": "Patrol ship", "hit": "March 2024", "metres": 94, "by": "Drone boat", "x": 60.57, "y": 41.34},
