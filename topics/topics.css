@@ -108,7 +108,8 @@ body.topic { display: block; padding: 0; }
 .track > img { position: absolute; right: 0; bottom: 60px; width: min(40%, 540px); height: auto; pointer-events: none; }
 
 .topic .site-footer { border: 0; padding: 0; color: var(--sub); }
-.topic .place { color: inherit; opacity: .8; }
+.topic .texas { stroke: currentColor; }
+.topic .dark .texas circle { fill: var(--accent-bright); }
 .band.end .wrap { padding-top: 28px; padding-bottom: 28px; }
 
 @media (max-width: 1000px) {
