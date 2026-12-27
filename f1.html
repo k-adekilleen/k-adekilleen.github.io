@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 1 | Kade Killeen</title>
+    <meta name="author" content="Kade Killeen">
+    <meta name="theme-color" content="#141C45">
+    <meta name="description" content="Charts on how fast 31 Formula 1 drivers are with the car taken out.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Formula 1 | Kade Killeen">
+    <meta property="og:description" content="Charts on how fast 31 Formula 1 drivers are with the car taken out.">
+    <meta property="og:url" content="https://kadekilleen.com/f1">
+    <meta property="og:image" content="https://kadekilleen.com/assets/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Formula 1 | Kade Killeen">
+    <meta name="twitter:description" content="Charts on how fast 31 Formula 1 drivers are with the car taken out.">
+    <meta name="twitter:image" content="https://kadekilleen.com/assets/og-card.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css?v=50">
+    <link rel="stylesheet" href="/topics/topics.css?v=1">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="topic">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main">
+        <section class="band dark open"><div class="wrap">
+            <header class="site-header"><nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/about">About</a><a href="/projects" aria-current="page">Work</a><a href="/contact">Contact</a></nav></header>
+            <h1>Formula 1</h1>
+            <div class="explore">
+                <div class="picker tight" id="drivers" role="group" aria-label="Driver"></div>
+                <div>
+                    <div class="chosen"><h2 class="name" id="driver" aria-live="polite"></h2><div class="stats"><div><b id="pace"></b><span>Pace</span></div><div><b id="place"></b><span>Place of 31</span></div><div><b id="gap"></b><span>Per 5 km lap</span></div></div></div>
+                    <div id="pace-curve"></div>
+                    <div class="pair">
+                        <div><h3 class="small-head">Qualifying and race</h3><div id="quali-race"></div></div>
+                        <div><h3 class="small-head">Nine versions of the model</h3><div id="versions"></div></div>
+                    </div>
+                </div>
+            </div>
+            <p class="source">Pace against the average driver with the car taken out, 2022 to 2025. Lap data: FastF1 and F1DB, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+        </div></section>
+        <section class="band"><div class="wrap">
+            <div class="head"><h2>One lap in the same car</h2><p>Average gap after 5 km. Cars to scale</p></div>
+            <div class="track"><div id="lap"></div><img src="/assets/topics/car.png" alt="A Red Bull Formula 1 car at speed" width="1500" height="581" loading="lazy"></div>
+            <p class="source">Photo: Stepro, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
+        </div></section>
+        <section class="band dark"><div class="wrap">
+            <div class="head"><h2>All 31 drivers</h2><p>Pace with the car taken out. Taller means more certain</p></div>
+            <div id="ridges"></div>
+        </div></section>
+        <section class="band soft"><div class="wrap">
+            <div class="head"><h2>2026 qualifying, predicted and actual</h2></div>
+            <p class="key"><span class="hollow">Predicted, with 94% range</span><span>Actual</span></p>
+            <div id="season"></div>
+            <p class="source">First driver faster to the right. Lap data: FastF1 and F1DB, CC BY 4.0</p>
+        </div></section>
+    </main>
+    <div class="band soft end"><div class="wrap"><footer class="site-footer">
+        <span>Austin, Texas</span>
+        <span class="footer-links"><a href="mailto:kadekilleen23@gmail.com">Email</a><a href="https://www.linkedin.com/in/kadekilleen" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </footer></div></div>
+    <script src="/topics/charts.js?v=1"></script>
+    <script src="/topics/data/f1.js?v=1"></script>
+    <script src="/topics/f1.js?v=1"></script>
+    <script src="/main.js?v=49"></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "81fe6891e5014bb4a3623ca3ea781696"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

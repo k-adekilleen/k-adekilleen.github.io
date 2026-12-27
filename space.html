@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space | Kade Killeen</title>
+    <meta name="author" content="Kade Killeen">
+    <meta name="theme-color" content="#141C45">
+    <meta name="description" content="Charts on what is launched, what is in orbit, and what is left behind.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Space | Kade Killeen">
+    <meta property="og:description" content="Charts on what is launched, what is in orbit, and what is left behind.">
+    <meta property="og:url" content="https://kadekilleen.com/space">
+    <meta property="og:image" content="https://kadekilleen.com/assets/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Space | Kade Killeen">
+    <meta name="twitter:description" content="Charts on what is launched, what is in orbit, and what is left behind.">
+    <meta name="twitter:image" content="https://kadekilleen.com/assets/og-card.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css?v=50">
+    <link rel="stylesheet" href="/topics/topics.css?v=1">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="topic">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main">
+        <section class="band dark open"><div class="wrap">
+            <header class="site-header"><nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/about">About</a><a href="/projects" aria-current="page">Work</a><a href="/contact">Contact</a></nav></header>
+            <h1>Space</h1>
+            <div class="explore">
+                <div class="picker" id="countries" role="group" aria-label="Country"></div>
+                <div>
+                    <div class="chosen"><h2 class="name" id="country" aria-live="polite"></h2><div class="stats"><div><b id="since"></b><span>Since 1957</span></div><div><b id="latest"></b><span>In 2025</span></div><div><b id="latest-share"></b><span>Share in 2025</span></div></div></div>
+                    <h3 class="small-head">Share of everything launched each year</h3>
+                    <div id="share"></div>
+                    <div class="pair">
+                        <div><h3 class="small-head">Total so far, log scale</h3><div id="total"></div></div>
+                        <div><h3 class="small-head">By decade, log scale</h3><div id="decades"></div></div>
+                    </div>
+                </div>
+            </div>
+            <p class="source">Satellites, probes and crewed craft. UNOOSA, via Our World in Data</p>
+        </div></section>
+        <section class="band"><div class="wrap">
+            <div class="row">
+                <div class="head"><h2>Satellites in low orbit</h2><p>At the end of each year, working or not</p></div>
+                <div class="orbit"><img src="/assets/topics/satellite.png" alt="A GPS satellite with two solar panels" width="1500" height="992"><div id="low-orbit"></div></div>
+                <p class="source">US Space Force, via Our World in Data. Picture: GPS III satellite, US Air Force</p>
+            </div>
+            <div class="row">
+                <div class="head"><h2>Who runs them</h2><p>Out of every 100 working satellites</p></div>
+                <p class="key"><span>SpaceX</span><span class="other">Everyone else</span></p>
+                <div id="owners"></div>
+                <p class="source">GCAT and CelesTrak, December 2026</p>
+            </div>
+        </div></section>
+        <section class="band dark"><div class="wrap">
+            <div class="head"><h2>Ten breakups</h2><p>One dot for every five pieces</p></div>
+            <p class="key"><span>Still in orbit</span><span class="other">No longer in orbit</span></p>
+            <div class="breakups" id="breakups"></div>
+            <p class="source">Tracked pieces, July 2026. US satellite catalog, via KeepTrack</p>
+        </div></section>
+        <section class="band soft"><div class="wrap">
+            <div class="head"><h2>For every piece over 10 cm</h2></div>
+            <div class="sizes">
+                <div><b>1</b><span>Over 10 cm</span><div id="size-large"></div></div>
+                <div><b>22</b><span>1 to 10 cm</span><div id="size-medium"></div></div>
+                <div><b>3,360</b><span>1 mm to 1 cm</span><div id="size-small"></div></div>
+            </div>
+            <p class="source">Estimates: 68,450, 1.5 million and 230 million objects. ESA MASTER-8 model, November 2026</p>
+        </div></section>
+        <section class="band dark soft"><div class="wrap">
+            <div class="head"><h2>Orbit Ledger</h2><p>Two objects within 5 km. One dot per pass</p></div>
+            <figure class="demo"><video controls muted loop playsinline preload="none" width="1600" height="962" poster="/assets/topics/recording.jpg" data-phone-poster="/assets/topics/recording-phone.jpg" aria-label="Silent recording of the Orbit Ledger tool. It opens on a chart of predicted close passes by altitude and latitude, searches for a piece of Iridium 33 debris, opens one pass, and turns a globe that shows where the passes happen."><source src="/assets/topics/recording-phone.mp4" type="video/mp4" media="(max-width: 600px)"><source src="/assets/topics/recording.mp4" type="video/mp4"></video></figure>
+            <p class="source">Recording, December 22 to 29, 2026. Orbit data: CelesTrak</p>
+        </div></section>
+    </main>
+    <div class="band dark soft end"><div class="wrap"><footer class="site-footer">
+        <span>Austin, Texas</span>
+        <span class="footer-links"><a href="mailto:kadekilleen23@gmail.com">Email</a><a href="https://www.linkedin.com/in/kadekilleen" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </footer></div></div>
+    <script src="/topics/charts.js?v=1"></script>
+    <script src="/topics/data/space.js?v=1"></script>
+    <script src="/topics/space.js?v=1"></script>
+    <script src="/main.js?v=49"></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "81fe6891e5014bb4a3623ca3ea781696"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

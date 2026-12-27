@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern war | Kade Killeen</title>
+    <meta name="author" content="Kade Killeen">
+    <meta name="theme-color" content="#D5DAEF">
+    <meta name="description" content="Charts on what modern weapons cost and what they destroy.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Modern war | Kade Killeen">
+    <meta property="og:description" content="Charts on what modern weapons cost and what they destroy.">
+    <meta property="og:url" content="https://kadekilleen.com/modern-war">
+    <meta property="og:image" content="https://kadekilleen.com/assets/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Modern war | Kade Killeen">
+    <meta name="twitter:description" content="Charts on what modern weapons cost and what they destroy.">
+    <meta name="twitter:image" content="https://kadekilleen.com/assets/og-card.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css?v=50">
+    <link rel="stylesheet" href="/topics/topics.css?v=1">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="topic">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main">
+        <section class="band open"><div class="wrap">
+            <header class="site-header"><nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/about">About</a><a href="/projects" aria-current="page">Work</a><a href="/contact">Contact</a></nav></header>
+            <h1>Modern war</h1>
+            <div class="tabs" id="matchups" role="group" aria-label="Matchup"></div>
+            <div class="versus">
+                <div class="versus-head">
+                <div class="stats"><div><b id="big-price"></b><span id="big-name"></span></div><div><b id="small-price"></b><span id="small-name"></span></div><div><b id="count"></b><span>For the same money</span></div></div>
+                <img class="tank" src="/assets/topics/tank.png" alt="A T-90M tank from the front" width="1300" height="1016">
+                <p class="key"><span id="sent"></span></p>
+                </div>
+                <div id="field"></div>
+                <p class="source" id="match-source"></p>
+            </div>
+        </div></section>
+        <section class="band dark soft"><div class="wrap">
+            <div class="row">
+                <div class="head"><h2>What things cost</h2><p>Pick one</p></div>
+                <div class="explore">
+                    <div class="picker" id="prices" role="group" aria-label="Weapon"></div>
+                    <div>
+                        <div class="chosen"><h3 class="name" id="item" aria-live="polite"></h3><p class="name" id="item-price"></p></div>
+                        <p class="small-head buys">Same money buys</p>
+                        <div id="ladder"></div>
+                    </div>
+                </div>
+                <p class="source">Log scale. Published prices, with typical figures for drones. SBU, CSIS, USNI, Politico</p>
+            </div>
+            <div class="row">
+                <div class="head"><h2>FPV drones planned for 2025</h2><p>One dot per 1,000</p></div>
+                <div class="halves">
+                    <div><h3 class="small-head">Ukraine, 3 million</h3><div id="drones-ukraine"></div></div>
+                    <div><h3 class="small-head">Russia, 2 million</h3><div id="drones-russia"></div></div>
+                </div>
+                <p class="source">Kyiv Independent</p>
+            </div>
+        </div></section>
+        <img class="full-photo" src="/assets/topics/launch.png" alt="A missile leaving a US Navy destroyer at night" width="2000" height="912" loading="lazy">
+        <section class="band soft"><div class="wrap photo-wrap">
+            <p class="photo-credit">USS Carney firing on Houthi missiles and drones, Red Sea, October 2023. US Navy photo</p>
+            <div class="row">
+                <div class="head"><h2>Russian vessels hit</h2><p>Drawn to scale. Pick one</p></div>
+                <p class="key"><span>Drone boat</span><span class="hollow">Missile</span></p>
+                <div class="fleet">
+                    <div class="ships" id="ships"></div>
+                    <div>
+                        <div class="chosen"><h3 class="name" id="ship" aria-live="polite"></h3><div class="stats"><div><b id="ship-type"></b><span>Type</span></div><div><b id="ship-length"></b><span>Length</span></div><div><b id="ship-hit"></b><span>Hit</span></div></div></div>
+                        <div class="sea" id="sea"><img src="/assets/topics/black-sea.png" alt="Dotted map of the Black Sea" width="1600" height="1021"></div>
+                    </div>
+                </div>
+                <p class="source">Positions approximate, lengths by class. Ukrainian Ministry of Defence, Kyiv Independent, CBS, Army Recognition. Coastlines: Natural Earth. Tank photo: Mil.ru, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+            </div>
+        </div></section>
+    </main>
+    <div class="band soft end"><div class="wrap"><footer class="site-footer">
+        <span>Austin, Texas</span>
+        <span class="footer-links"><a href="mailto:kadekilleen23@gmail.com">Email</a><a href="https://www.linkedin.com/in/kadekilleen" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </footer></div></div>
+    <script src="/topics/charts.js?v=1"></script>
+    <script src="/topics/data/modern-war.js?v=1"></script>
+    <script src="/topics/modern-war.js?v=1"></script>
+    <script src="/main.js?v=49"></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "81fe6891e5014bb4a3623ca3ea781696"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
