@@ -8,7 +8,7 @@
         const cols = { 7680: phone ? 80 : 160, 1050: phone ? 35 : 75, 260: phone ? 20 : 40 }[match.count];
         const s = w / cols, at = (i, c) => [(i % c + .5) * s, (Math.floor(i / c) + .5) * s];
         pen.dots(Array.from({ length: match.count }, (_, i) => at(i, cols)), s * .32, 'var(--mid)');
-        pen.dots(Array.from({ length: match.sent }, (_, i) => at(i, match.sent > 18 ? 8 : 6)), s * .42, 'var(--mark)');
+        pen.dots(Array.from({ length: match.sent }, (_, i) => at(i, 8)), s * .42, 'var(--mark)');
         return Math.ceil(match.count / cols) * s;
     });
     const showMatch = (i) => {

@@ -56,10 +56,9 @@ function bars(box, label, rows, at, ticks) {
     chart(box, label, (pen, w) => {
         const phone = w < 640, gap = phone ? 84 : 92, base = gap * rows.length, h = base + 24;
         const x = (v) => at(v) * (w - (phone ? 112 : 190));
-        const every = phone && ticks.length > 4 ? 2 : 1;
         ticks.forEach(([v, s], i) => {
             if (i) pen.line(x(v), 0, x(v), base);
-            if (i % every === 0) pen.text(x(v), h - 4, s, { 'text-anchor': x(v) ? 'middle' : 'start' });
+            pen.text(x(v), h - 4, s, { 'text-anchor': x(v) ? 'middle' : 'start' });
         });
         rows.forEach((r, i) => {
             const y = gap * i + 34, tall = phone ? 30 : 38;

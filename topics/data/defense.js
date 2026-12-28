@@ -4,7 +4,7 @@ const DATA = {
   matchups: [
     {"tab": "FPV drone and tank", "big": ["T-90M tank", "$3.84M"], "small": ["FPV drone", "$500"], "count": 7680, "sent": 40, "label": "40 drones used against one tank", "source": "Defence Blog, www1.ru"},
     {"tab": "Drone boat and patrol ship", "big": ["Patrol ship", "$65M"], "small": ["Drone boat", "$250,000"], "count": 260, "sent": 5, "label": "5 boats used against one ship", "source": "The War Zone, USNI Proceedings"},
-    {"tab": "Houthi drone and interceptor", "big": ["SM-2 interceptor", "$2.1M"], "small": ["Houthi drone", "$2,000"], "count": 1050, "sent": 18, "label": "18 drones launched in one attack, January 2024", "source": "Politico, US Central Command"}
+    {"tab": "Houthi drone and interceptor", "big": ["SM-2 interceptor", "$2.1M"], "small": ["Houthi drone", "$2,000"], "count": 1050, "sent": 1, "label": "1 drone shot down by one interceptor", "source": "Politico"}
   ],
   prices: [
     {"name": "FPV drone", "usd": 500, "text": "$500"},

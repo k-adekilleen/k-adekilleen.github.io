@@ -118,7 +118,22 @@
         });
     });
 
-    // Estimated objects in orbit by size, on a log scale from 1,000 to 1 billion
-    bars('#sizes', 'Estimated objects in orbit, log scale: ' + sizes.map((s) => `${s.text} ${s.name.toLowerCase()}`).join(', '), sizes,
-        (v) => (Math.log10(v) - 3) / 5.4, [[1e3, '1,000'], [1e4, '10,000'], [1e5, '100,000'], [1e6, '1 million'], [1e7, '10 million'], [1e8, '100 million']]);
+    // Estimated objects in orbit by size. Circle areas are in true proportion to the counts.
+    chart('#sizes', 'Estimated objects in orbit: ' + sizes.map((s) => `${s.text} ${s.name.toLowerCase()}`).join(', '), (pen, w) => {
+        const phone = w < 640, most = sizes[2].value, big = phone ? w * .4 : Math.min(230, w * .2), mid = big + 8;
+        const radius = (s) => big * Math.sqrt(s.value / most);
+        const label = (s, x, y, color) => {
+            pen.text(x, y, s.text, { 'text-anchor': 'middle', class: 'big', style: `fill: ${color}; font-size: ${phone ? 26 : 44}px` });
+            pen.text(x, y + (phone ? 20 : 26), s.name, { 'text-anchor': 'middle', class: 'strong', style: `fill: ${color}; font-size: ${phone ? 13 : 15}px` });
+        };
+        const top = phone ? 96 : 0;
+        const spots = phone ? [[w * .2, 20], [w * .72, 20], [w / 2, top + mid]] : [[w * .1, mid], [w * .38, mid], [w - big - 2, mid]];
+        sizes.forEach((s, i) => {
+            const [x, y] = spots[i];
+            pen.add('circle', { cx: x, cy: y, r: radius(s), fill: 'var(--mark)' });
+            if (i < 2) label(s, x, y + (phone ? 46 : 76), 'var(--fg)');
+            else label(s, x, y + 4, 'var(--on)');
+        });
+        return top + mid + big + 2;
+    });
 })();
