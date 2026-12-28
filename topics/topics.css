@@ -61,9 +61,6 @@ body.topic { display: block; padding: 0; }
 .breakups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 48px 24px; margin-top: 24px; }
 .breakups p { font-size: 15px; line-height: 1.35; margin-top: 14px; }
 .breakups small { display: block; font-size: 14px; color: var(--sub); margin-top: 2px; }
-.sizes { display: grid; grid-template-columns: 120px 150px minmax(0, 1fr); gap: 32px 24px; }
-.sizes b { display: block; font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.1; }
-.sizes span { display: block; font-size: 14px; color: var(--sub); margin-bottom: 16px; }
 .topic .demo { margin: 0; }
 .topic .demo video { display: block; width: 100%; height: auto; background: #05070f; }
 .topic .demo button { margin-top: 16px; min-height: 44px; padding: 0 20px; border: 1px solid var(--fg); background: none; color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; }
@@ -82,7 +79,6 @@ body.topic { display: block; padding: 0; }
 .versus .chart { min-height: 200px; }
 .full-photo { display: block; width: 100%; height: clamp(260px, 45vw, 720px); object-fit: cover; object-position: 35% 50%; background: var(--paper); }
 .photo-credit { padding: 16px 0 0; font-size: 13px; color: var(--sub); }
-.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
 .fleet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 48px; }
 .fleet > * { min-width: 0; }
 .ships { display: flex; flex-direction: column; gap: 26px; padding-top: 8px; }
@@ -131,12 +127,10 @@ body.topic { display: block; padding: 0; }
     .wrap > * + .row { margin-top: 56px; }
 }
 @media (max-width: 700px) {
-    .pair, .halves { grid-template-columns: minmax(0, 1fr); }
+    .pair { grid-template-columns: minmax(0, 1fr); }
     .orbit img, .track > img { position: static; width: 100%; margin-bottom: 28px; }
     .track > img { margin: 32px 0 0; }
     .breakups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
-    .sizes { grid-template-columns: 90px minmax(0, 1fr); }
-    .sizes > :last-child { grid-column: 1 / -1; }
     .tabs { margin: 28px 0 24px; }
     #item-price { text-align: right; }
 .buys { text-align: right; margin-bottom: 10px; }

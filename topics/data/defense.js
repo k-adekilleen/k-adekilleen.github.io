@@ -4,7 +4,7 @@ const DATA = {
   matchups: [
     {"tab": "FPV drone and tank", "big": ["T-90M tank", "$3.84M"], "small": ["FPV drone", "$500"], "count": 7680, "sent": 40, "label": "40 drones used against one tank", "source": "Defence Blog, www1.ru"},
     {"tab": "Drone boat and patrol ship", "big": ["Patrol ship", "$65M"], "small": ["Drone boat", "$250,000"], "count": 260, "sent": 5, "label": "5 boats used against one ship", "source": "The War Zone, USNI Proceedings"},
-    {"tab": "Houthi drone and interceptor", "big": ["SM-2 interceptor", "$2.1M"], "small": ["Houthi drone", "$2,000"], "count": 1050, "sent": 0, "label": "", "source": "Politico"}
+    {"tab": "Houthi drone and interceptor", "big": ["SM-2 interceptor", "$2.1M"], "small": ["Houthi drone", "$2,000"], "count": 1050, "sent": 18, "label": "18 drones launched in one attack, January 2024", "source": "Politico, US Central Command"}
   ],
   prices: [
     {"name": "FPV drone", "usd": 500, "text": "$500"},
@@ -14,6 +14,12 @@ const DATA = {
     {"name": "T-90M tank", "usd": 3840000.0, "text": "$3.84M"},
     {"name": "Patrol ship", "usd": 65000000.0, "text": "$65M"},
     {"name": "Cruiser Moskva", "usd": 750000000.0, "text": "$750M"}
+  ],
+  // Ukraine: deliveries expected by the end of 2025, from the defense minister on December 24, 2025.
+  // Russia: production target, from Ukraine's foreign intelligence service in June 2025.
+  fpv: [
+    {"name": "Ukraine", "value": 3000000, "text": "3 million"},
+    {"name": "Russia", "value": 2000000, "text": "2 million"}
   ],
   ships: [
     {"name": "Moskva", "type": "Cruiser", "hit": "April 2022", "metres": 186.4, "by": "Missile", "x": 15.69, "y": 37.19},

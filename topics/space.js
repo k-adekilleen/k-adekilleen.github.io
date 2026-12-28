@@ -1,6 +1,6 @@
 (() => {
     const YEAR0 = 1957;
-    const { launched, countries, lowOrbit, breakups } = DATA;
+    const { launched, countries, lowOrbit, breakups, sizes } = DATA;
     const sum = (list) => list.reduce((a, b) => a + b, 0);
     const running = (list) => { let t = 0; return list.map((v) => (t += v)); };
     countries.forEach((c) => {
@@ -118,13 +118,7 @@
         });
     });
 
-    // Sizes as a ratio
-    [['#size-large', 1, 1], ['#size-medium', 22, 6], ['#size-small', 3360, 80]].forEach(([id, n, cols]) => {
-        chart(id, `${comma(n)} ${n > 1 ? 'dots' : 'dot'}`, (pen, w) => {
-            const wide = $('#size-small').clientWidth, phone = innerWidth <= 700;
-            const s = phone ? wide / 38 : wide / 80, c = cols === 80 && phone ? 38 : cols;
-            pen.dots(Array.from({ length: n }, (_, i) => [(i % c + .5) * s, (Math.floor(i / c) + .5) * s]), s * .32);
-            return Math.ceil(n / c) * s;
-        });
-    });
+    // Estimated objects in orbit by size, on a log scale from 1,000 to 1 billion
+    bars('#sizes', 'Estimated objects in orbit, log scale: ' + sizes.map((s) => `${s.text} ${s.name.toLowerCase()}`).join(', '), sizes,
+        (v) => (Math.log10(v) - 3) / 5.4, [[1e3, '1,000'], [1e4, '10,000'], [1e5, '100,000'], [1e6, '1 million'], [1e7, '10 million'], [1e8, '100 million']]);
 })();
