@@ -26,5 +26,11 @@ const DATA = {
     {"name": "NOAA-16", "what": "Breakup, 2015", "total": 458, "left": 357},
     {"name": "Ablestar stage", "what": "Explosion, 1961", "total": 316, "left": 181},
     {"name": "DMSP-F13", "what": "Battery failure, 2015", "total": 241, "left": 123}
+  ],
+  // ESA MASTER-8 estimates, page updated November 17, 2026
+  sizes: [
+    {"name": "Larger than 10 cm", "value": 68450, "text": "68,450"},
+    {"name": "1 to 10 cm", "value": 1500000, "text": "1.5 million"},
+    {"name": "1 mm to 1 cm", "value": 230000000, "text": "230 million"}
   ]
 };

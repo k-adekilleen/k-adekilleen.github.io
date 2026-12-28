@@ -1,6 +1,6 @@
 (() => {
     const YEAR0 = 1957;
-    const { launched, countries, lowOrbit, breakups } = DATA;
+    const { launched, countries, lowOrbit, breakups, sizes } = DATA;
     const sum = (list) => list.reduce((a, b) => a + b, 0);
     const running = (list) => { let t = 0; return list.map((v) => (t += v)); };
     countries.forEach((c) => {
@@ -118,13 +118,22 @@
         });
     });
 
-    // Sizes as a ratio
-    [['#size-large', 1, 1], ['#size-medium', 22, 6], ['#size-small', 3360, 80]].forEach(([id, n, cols]) => {
-        chart(id, `${comma(n)} ${n > 1 ? 'dots' : 'dot'}`, (pen, w) => {
-            const wide = $('#size-small').clientWidth, phone = innerWidth <= 700;
-            const s = phone ? wide / 38 : wide / 80, c = cols === 80 && phone ? 38 : cols;
-            pen.dots(Array.from({ length: n }, (_, i) => [(i % c + .5) * s, (Math.floor(i / c) + .5) * s]), s * .32);
-            return Math.ceil(n / c) * s;
+    // Estimated objects in orbit by size. Circle areas are in true proportion to the counts.
+    chart('#sizes', 'Estimated objects in orbit: ' + sizes.map((s) => `${s.text} ${s.name.toLowerCase()}`).join(', '), (pen, w) => {
+        const phone = w < 640, most = sizes[2].value, big = phone ? w * .4 : Math.min(230, w * .2), mid = big + 8;
+        const radius = (s) => big * Math.sqrt(s.value / most);
+        const label = (s, x, y, color) => {
+            pen.text(x, y, s.text, { 'text-anchor': 'middle', class: 'big', style: `fill: ${color}; font-size: ${phone ? 26 : 44}px` });
+            pen.text(x, y + (phone ? 20 : 26), s.name, { 'text-anchor': 'middle', class: 'strong', style: `fill: ${color}; font-size: ${phone ? 13 : 15}px` });
+        };
+        const top = phone ? 96 : 0;
+        const spots = phone ? [[w * .2, 20], [w * .72, 20], [w / 2, top + mid]] : [[w * .1, mid], [w * .38, mid], [w - big - 2, mid]];
+        sizes.forEach((s, i) => {
+            const [x, y] = spots[i];
+            pen.add('circle', { cx: x, cy: y, r: radius(s), fill: 'var(--mark)' });
+            if (i < 2) label(s, x, y + (phone ? 46 : 76), 'var(--fg)');
+            else label(s, x, y + 4, 'var(--on)');
         });
+        return top + mid + big + 2;
     });
 })();

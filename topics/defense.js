@@ -1,5 +1,5 @@
 (() => {
-    const { matchups, prices, ships, places } = DATA;
+    const { matchups, prices, fpv, ships, places } = DATA;
 
     // Opening: how many of the cheap thing the expensive thing would buy
     let match = matchups[0];
@@ -64,14 +64,9 @@
     picker('#prices', prices.map((p) => p.name), showItem, 4);
     showItem(4);
 
-    // One dot per 1,000 drones
-    [['#drones-ukraine', 3000, 'var(--mark)', 'Ukraine'], ['#drones-russia', 2000, 'var(--mid)', 'Russia']].forEach(([id, n, color, who]) => {
-        chart(id, `${who}, ${n / 1000} million drones`, (pen, w) => {
-            const cols = w < 500 ? 60 : 75, s = w / cols;
-            pen.dots(Array.from({ length: n }, (_, i) => [(i % cols + .5) * s, (Math.floor(i / cols) + .5) * s]), s * .32, color);
-            return Math.ceil(n / cols) * s;
-        });
-    });
+    // FPV drones, Ukraine and Russia
+    bars('#fpv', 'FPV drones in 2025: ' + fpv.map((r) => `${r.name}, ${r.text}`).join('; '), fpv.map((r, i) => ({ ...r, color: i ? 'var(--mid)' : 'var(--mark)' })),
+        (v) => v / 3e6, [[0, '0'], [1e6, '1 million'], [2e6, '2 million'], [3e6, '3 million']]);
 
     // Ships, drawn to one scale and linked to the map. Outlines are simplified, as fractions of ship length.
     const HULL = [[0, .055], [.02, 0], [.93, 0], [1, .085], [.8, .065]];

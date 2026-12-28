@@ -50,6 +50,26 @@ function chart(box, label, draw) {
 
 const polyline = (points) => 'M' + points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
 
+// Horizontal bars with the name above each bar and the figure at its end.
+// at(value) gives the bar's length from 0 to 1; ticks are [value, label] pairs.
+function bars(box, label, rows, at, ticks) {
+    chart(box, label, (pen, w) => {
+        const phone = w < 640, gap = phone ? 84 : 92, base = gap * rows.length, h = base + 24;
+        const x = (v) => at(v) * (w - (phone ? 112 : 190));
+        ticks.forEach(([v, s], i) => {
+            if (i) pen.line(x(v), 0, x(v), base);
+            pen.text(x(v), h - 4, s, { 'text-anchor': x(v) ? 'middle' : 'start' });
+        });
+        rows.forEach((r, i) => {
+            const y = gap * i + 34, tall = phone ? 30 : 38;
+            pen.text(0, y - 11, r.name, { class: 'strong halo' });
+            pen.add('rect', { x: 0, y, width: x(r.value), height: tall, fill: r.color || 'var(--mark)' });
+            pen.text(x(r.value) + 12, y + tall / 2 + (phone ? 7 : 10), r.text, { class: 'big halo', style: `font-size: ${phone ? 21 : 32}px` });
+        });
+        return h;
+    });
+}
+
 // A row or column of buttons where one is always chosen.
 function picker(box, names, onPick, start = 0) {
     box = typeof box === 'string' ? $(box) : box;
