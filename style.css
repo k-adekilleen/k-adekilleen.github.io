@@ -160,9 +160,10 @@ main.objects { display: flex; flex-direction: column; justify-content: center; }
 .print-cells { position: absolute; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .js img[data-cells]:not(.printed) { visibility: visible; animation: none; } }
 
-/* Contact: the lighthouse stands over a sea drawn in characters, and the ship leads out to the full scene */
-.sea-strip { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.ship { position: absolute; left: 0; top: 0; z-index: 2; }
+/* Contact: the lighthouse stands over a sea drawn in characters (sea.js), and the ship leads out to the full scene */
+.sea-strip { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.ship { position: absolute; left: 0; top: 0; z-index: 1; width: min(56vw, 510px); }
+.ship img { display: block; width: 100%; height: auto; }
 .page-contact { overflow: hidden; }
 .page-contact .plate-contact { height: clamp(500px, calc(100svh - 246px), 720px); margin: 0 40px 0 0; }
 .page-contact .site-footer { margin-top: 104px; }

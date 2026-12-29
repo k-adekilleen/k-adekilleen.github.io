@@ -9,7 +9,7 @@ The Research page shows three ongoing topics: Space (`space.html`), Defense (`de
 - `topics/topics.css` holds the layout and the colors of the bands.
 - After changing a script or stylesheet, raise its `?v=` number in the page so browsers load the new copy.
 
-Pictures arrive as text characters and turn into prints. After adding or changing one, give its `<img>` an empty `data-cells=""`, add it to `ROWS` in `tools/cells.py` and run `python3 tools/cells.py`. The column, helmet and lighthouse are made by the scripts in `tools/pictures/`.
+Pictures arrive as text characters and turn into prints. After adding or changing one, give its `<img>` an empty `data-cells=""`, add it to `ROWS` in `tools/cells.py` and run `python3 tools/cells.py`. The column, helmet, lighthouse and ship are made by the scripts in `tools/pictures/`.
 
 The repo is public. Keep drafts and unapproved pages outside it, and preview changes before they are merged.
 
