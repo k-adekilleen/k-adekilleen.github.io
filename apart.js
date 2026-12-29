@@ -4,7 +4,7 @@
     const img = document.querySelector('.plate');
     if (!img) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const name = img.getAttribute('src').match(/([a-z]+)\.png/)[1];
+    const name = img.getAttribute('src').match(/([a-z]+)\.webp/)[1];
 
     // ink: the printed area, in fractions of the picture (left, top, right, bottom).
     // parts: an outline in percent of the picture, then how far it moves right and up, counted in gaps.
@@ -13,7 +13,7 @@
     const object = {
         column: { ink: [.198, .1, .802, .975], parts: [[slab(0, 21.3), 0, 3], [slab(21.3, 41.5), 0, 2], [slab(41.5, 62.5), 0, 1], [slab(62.5, 100), 0, 0]] },
         helmet: { ink: [.049, .223, .947, .953], parts: [[[[0, 0], [0, 40.2], ...crest, [100, 65.5], [100, 0]], 1, 1.6], [[[0, 40.2], ...crest, [100, 65.5], [100, 100], [0, 100]], 0, 0]] },
-        lighthouse: { ink: [.185, .02, .815, .935], parts: [[slab(0, 23.1), 0, 2], [slab(23.1, 39.2), 0, 1], [slab(39.2, 100), 0, 0]], lamp: [.5, .09] }
+        lighthouse: { ink: [.185, .02, .815, .935], parts: [[slab(0, 23.1), 0, 2], [slab(23.1, 39.2), 0, 1], [slab(39.2, 100), 0, 0]], lamp: [.5, .2] }
     }[name];
     if (!object) return;
 
@@ -22,11 +22,8 @@
     hit.className = 'plate-hit';
     host.append(hit);
 
-    // Where the picture is drawn inside its box. main.js usually redraws it on a canvas of exactly that size.
-    const printed = () => host.querySelector('.plate-ink');
+    // Where the picture is drawn inside its box.
     const area = () => {
-        const cv = printed();
-        if (cv && cv.offsetWidth) return { x: cv.offsetLeft, y: cv.offsetTop, w: cv.offsetWidth, h: cv.offsetHeight };
         const s = Math.min(img.clientWidth / 1000, img.clientHeight / 1500), w = 1000 * s, h = 1500 * s;
         return { x: img.offsetLeft + img.clientWidth - w, y: img.offsetTop + img.clientHeight - h, w, h };
     };
@@ -37,11 +34,11 @@
 
     let open = false, stage = null, closing = 0;
     const build = () => {
-        const a = area(), cv = printed(), gap = Math.max(2.5, a.h * .0095);
+        const a = area(), gap = Math.max(2.5, a.h * .0095);
         stage = document.createElement('div');
         stage.className = 'plate-parts';
         stage.setAttribute('aria-hidden', 'true');
-        Object.assign(stage.style, { left: a.x + 'px', top: a.y + 'px', width: a.w + 'px', height: a.h + 'px', opacity: cv ? cv.style.opacity : getComputedStyle(img).opacity });
+        Object.assign(stage.style, { left: a.x + 'px', top: a.y + 'px', width: a.w + 'px', height: a.h + 'px', opacity: getComputedStyle(img).opacity });
         if (object.lamp) {
             const lamp = document.createElement('div'), size = a.h * 1.15, lift = object.parts[0][2] * gap;
             lamp.className = 'lamp';
@@ -49,9 +46,9 @@
             stage.append(lamp);
         }
         for (const [outline, x, y] of object.parts) {
-            let part;
-            if (cv) { part = document.createElement('canvas'); part.width = cv.width; part.height = cv.height; part.getContext('2d').drawImage(cv, 0, 0); }
-            else { part = new Image(); part.src = img.src; part.alt = ''; }
+            const part = new Image();
+            part.src = img.src;
+            part.alt = '';
             part.className = 'part';
             part.style.clipPath = `polygon(${outline.map(([u, v]) => u + '% ' + v + '%').join()})`;
             part.style.setProperty('--move', `translate(${x * gap}px, ${-y * gap}px)`);
@@ -61,7 +58,7 @@
     };
     const clear = () => { clearTimeout(closing); if (stage) stage.remove(); stage = null; open = false; host.classList.remove('is-apart'); };
     const start = () => {
-        if (open) return;
+        if (open || !img.classList.contains('printed')) return;
         clearTimeout(closing);
         if (!stage) build();
         open = true;

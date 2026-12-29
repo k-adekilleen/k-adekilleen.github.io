@@ -6,7 +6,6 @@ body.topic { display: block; padding: 0; }
 .band.dark { --bg: var(--ink); --fg: var(--paper); --sub: #AEB7D6; --line: #323D75; --mid: #5F6CAF; --mark: var(--accent-bright); --on: var(--ink); }
 .band.soft { --bg: #C4CCEA; --line: #A3ADD2; }
 .band.dark.soft { --bg: #202C6B; --line: #3D498A; --mid: #6A77BC; }
-.band a:hover { color: var(--mark); }
 .band :focus-visible { outline-color: var(--fg); }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 88px var(--pad-x); }
 .band.open .wrap { padding-top: 0; }
@@ -14,8 +13,7 @@ body.topic { display: block; padding: 0; }
 
 .topic .site-header { padding-top: 40px; }
 .band .site-nav a { color: var(--sub); }
-.band .site-nav a:hover { color: var(--fg); text-decoration-color: var(--mark); }
-.band .site-nav a[aria-current="page"] { color: var(--fg); text-decoration-color: var(--mark); }
+.band .site-nav a[aria-current="page"] { color: var(--fg); }
 .topic h1 { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 1; letter-spacing: -.02em; margin-top: 8px; }
 .head { margin-bottom: 36px; }
 .head h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
@@ -30,8 +28,8 @@ body.topic { display: block; padding: 0; }
 .picker { display: flex; flex-direction: column; }
 .picker button { border: 0; background: none; color: var(--fg); font: inherit; font-size: 15px; line-height: 1.2; text-align: left; white-space: nowrap; padding: 8px 10px; cursor: pointer; }
 .picker.tight button { padding: 4px 10px; }
-.picker button:hover { text-decoration: underline; text-underline-offset: 4px; }
-.picker button[aria-pressed="true"] { background: var(--mark); color: var(--on); text-decoration: none; }
+.picker button[aria-pressed="true"] { background: var(--mark); color: var(--on); }
+.picker button[aria-pressed="true"] span { background-size: 0 2px, 0 1px; }
 .chosen { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; margin-bottom: 24px; }
 .chosen .name { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1; margin: 0; }
 .stats { display: flex; flex-wrap: wrap; gap: 16px 48px; }

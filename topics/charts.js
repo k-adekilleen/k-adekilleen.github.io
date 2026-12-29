@@ -74,7 +74,7 @@ function bars(box, label, rows, at, ticks) {
 function picker(box, names, onPick, start = 0) {
     box = typeof box === 'string' ? $(box) : box;
     const buttons = names.map((name, i) => {
-        const b = el('button', { type: 'button', textContent: name });
+        const b = el('button', { type: 'button' }, el('span', { textContent: name }));
         b.addEventListener('click', () => choose(i));
         box.append(b);
         return b;

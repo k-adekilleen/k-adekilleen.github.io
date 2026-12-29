@@ -1,123 +1,95 @@
-// Shared behaviour: the printed object "develops" in, and a note for anyone reading the source.
+// Shared behaviour: pictures arrive as characters and turn into prints, and a note for anyone reading the source.
 (() => {
-    const root = document.documentElement;
-    const img = document.querySelector('.plate');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const show = () => { if (img) img.classList.add('developed'); };
+    // Pictures arrive as text characters, drawn at once from the small grid in data-cells (tools/cells.py),
+    // then each cell flips to the finished print, one time only. The image itself takes over at the end.
+    const RAMP = ' .,:;-=+*ox#%@';
+    const FONT = '"JetBrains Mono", Menlo, Consolas, monospace';
+    const HOLD = 420, FLIP = 850;
+    const hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 
-    if (!img || reduce || !window.requestAnimationFrame) { show(); }
-    else {
-        const develop = () => {
+    const arrive = (img) => {
+        const done = () => { img.classList.add('printed'); img.dispatchEvent(new Event('printed')); };
+        const [cols, rows, x0, y0, x1, y1, packed] = img.dataset.cells.split(' ').map((v, i) => i < 6 ? +v : v);
+        const boxW = img.clientWidth, boxH = img.clientHeight;
+        if (!packed || !boxW || !boxH) return done();
+        const grid = packed.replace(/\((\d+)\)/g, (_, n) => '0'.repeat(+n));
+
+        // Lay a canvas exactly over the printed part of the picture.
+        const fullW = +img.getAttribute('width'), fullH = +img.getAttribute('height');
+        const scale = Math.min(boxW / fullW, boxH / fullH), w = fullW * scale, h = fullH * scale;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+        cv.className = 'print-cells';
+        cv.setAttribute('aria-hidden', 'true');
+        cv.width = Math.round((x1 - x0) * w * dpr);
+        cv.height = Math.round((y1 - y0) * h * dpr);
+        Object.assign(cv.style, {
+            left: img.offsetLeft + boxW - w + x0 * w + 'px', top: img.offsetTop + boxH - h + y0 * h + 'px',
+            width: (x1 - x0) * w + 'px', height: (y1 - y0) * h + 'px'
+        });
+        (img.offsetParent || img.parentElement).append(cv);
+        img.classList.add('printing');
+
+        const cw = cv.width / cols, ch = cv.height / rows, queue = [];
+        for (let n = 0; n < grid.length; n++) {
+            const v = parseInt(grid[n], 36);
+            if (!v) continue;
+            const i = n % cols, j = Math.floor(n / cols), navy = (v >> 2) / 7, silver = (v & 3) / 3;
+            const far = Math.min(1, Math.hypot(i / cols * 2 - 1, j / rows * 2 - 1) / 1.42);
+            queue.push({ i, j, navy, silver, order: 0.55 * hash(i, j) + 0.45 * far });
+        }
+        queue.sort((a, b) => a.order - b.order);
+        ctx.font = `700 ${cw * 1.66}px ${FONT}`;
+        ctx.textBaseline = 'top';
+
+        let over = false;
+        const finish = () => { if (over) return; over = true; cv.remove(); removeEventListener('resize', finish); done(); };
+        addEventListener('resize', finish);
+        const pass = (time, act) => new Promise((next) => {
+            let at = 0, start = 0;
+            const frame = (now) => {
+                if (over) return;
+                start = start || now;
+                const to = Math.min(queue.length, Math.ceil((now - start) / time * queue.length));
+                for (; at < to; at++) act(queue[at]);
+                if (at < queue.length) requestAnimationFrame(frame); else next();
+            };
+            requestAnimationFrame(frame);
+        });
+        const loaded = new Promise((next) => {
+            if (img.complete) return next();
+            img.addEventListener('load', next, { once: true });
+            img.addEventListener('error', next, { once: true });
+        }).then(() => img.decode ? img.decode().catch(() => {}) : 0);
+
+        pass(240, ({ i, j, navy, silver }) => {
+            const k = RAMP[Math.min(13, Math.floor((navy * 0.92 + silver * 0.42 + 0.06) * 13.99))];
+            const dark = Math.min(1, navy * 1.25);
+            ctx.fillStyle = `rgb(${128 - 108 * dark | 0},${136 - 108 * dark | 0},${176 - 107 * dark | 0})`;
+            ctx.fillText(k, i * cw, j * ch);
+        }).then(() => Promise.all([loaded, new Promise((next) => setTimeout(next, HOLD))])).then(() => {
             const W = img.naturalWidth, H = img.naturalHeight;
-            if (!W || !H) return show();
-            let pixels;
-            try {
-                const off = document.createElement('canvas');
-                off.width = W; off.height = H;
-                const octx = off.getContext('2d');
-                octx.drawImage(img, 0, 0);
-                pixels = octx.getImageData(0, 0, W, H).data;
-            } catch (e) { return show(); }
+            if (!W || over) return finish();
+            const sx = (x1 - x0) * W / cv.width, sy = (y1 - y0) * H / cv.height;
+            return pass(FLIP, ({ i, j }) => {
+                const x = Math.floor(i * cw), y = Math.floor(j * ch), a = Math.ceil((i + 1) * cw) - x, b = Math.ceil((j + 1) * ch) - y;
+                ctx.clearRect(x, y, a, b);
+                ctx.drawImage(img, x0 * W + x * sx, y0 * H + y * sy, a * sx, b * sy, x, y, a, b);
+            }).then(finish);
+        });
+    };
 
-            // The picture is two inks: silver dots with navy dots printed over them. Each pixel's color
-            // says how much of it is navy. Integral images of both, so each dot can read the mean of its cell.
-            const NAVY = 20, SILVER = 156; // red channel of each ink
-            const integral = () => new Float32Array((W + 1) * (H + 1));
-            const navy = integral(), silver = integral();
-            for (let y = 0; y < H; y++) {
-                let a = 0, b = 0;
-                for (let x = 0; x < W; x++) {
-                    const p = (y * W + x) * 4, cover = pixels[p + 3] / 255;
-                    const share = Math.min(1, Math.max(0, (SILVER - pixels[p]) / (SILVER - NAVY)));
-                    a += cover * share; b += cover * (1 - share);
-                    const q = (y + 1) * (W + 1) + x + 1;
-                    navy[q] = navy[q - W - 1] + a; silver[q] = silver[q - W - 1] + b;
-                }
-            }
-            const box = (S, x0, y0, x1, y1) => S[y1 * (W + 1) + x1] - S[y0 * (W + 1) + x1] - S[y1 * (W + 1) + x0] + S[y0 * (W + 1) + x0];
-
-            // The same screens the pictures were printed with: silver at 45 degrees, navy at 15.
-            const screen = (cell, degrees, mean) => {
-                const a = degrees * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), dots = [];
-                const R = Math.ceil(Math.hypot(W, H) / cell) + 2;
-                for (let i = -R; i < R; i++) {
-                    for (let j = -R; j < R; j++) {
-                        const u = i + 0.5, v = j + 0.5;
-                        const x = (u * ca - v * sa) * cell, y = (u * sa + v * ca) * cell;
-                        if (x < 3 || y < 3 || x >= W - 3 || y >= H - 3) continue;
-                        const m = mean(Math.floor(x - 3), Math.floor(y - 3), Math.floor(x + 3), Math.floor(y + 3));
-                        if (m > 0.02) dots.push(x, y, cell * Math.sqrt(m / Math.PI), Math.random());
-                    }
-                }
-                return dots;
-            };
-            const inks = [
-                // Silver shows only where navy leaves room, so read it against the room that is left.
-                { color: 'rgb(156,157,160)', dots: screen(6.5, 45, (...b) => { const room = 36 - box(navy, ...b); return room > 3 ? 1.25 * Math.min(1, box(silver, ...b) / room) : 0; }) },
-                { color: 'rgb(20,28,69)', dots: screen(6.2, 15, (...b) => box(navy, ...b) / 36) },
-            ];
-
-            // Overlay a canvas exactly on the image's drawn area; it stays after the
-            // develop-in, so the dots never jump.
-            const parent = img.offsetParent || img.parentElement;
-            const cv = document.createElement('canvas');
-            cv.className = 'plate-ink';
-            cv.setAttribute('aria-hidden', 'true');
-            parent.appendChild(cv);
-            const ctx = cv.getContext('2d');
-            let scale = 1;
-            const layout = () => {
-                img.classList.remove('inked');
-                const bw = img.clientWidth, bh = img.clientHeight;
-                img.classList.add('inked');
-                if (!bw || !bh) return;
-                scale = Math.min(bw / W, bh / H);
-                const dw = W * scale, dh = H * scale;
-                const pos = getComputedStyle(img).objectPosition || '100% 100%';
-                const atRight = !/^(0(%|px)?|left)\b/.test(pos);
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                cv.width = Math.round(dw * dpr); cv.height = Math.round(dh * dpr);
-                Object.assign(cv.style, {
-                    left: img.offsetLeft + (atRight ? bw - dw : (bw - dw) / 2) + 'px',
-                    top: img.offsetTop + (bh - dh) + 'px',
-                    width: dw + 'px', height: dh + 'px'
-                });
-                ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-            };
-            cv.style.opacity = getComputedStyle(img).opacity;
-            img.classList.add('inked');
-            layout();
-
-            const DUR = 1600, GROW = 420;
-            const ease = (t) => 1 - Math.pow(1 - t, 3);
-            let start = 0, running = false;
-            const draw = (now) => {
-                if (!start) start = now;
-                const t = now - start;
-                ctx.clearRect(0, 0, W, H);
-                for (const { color, dots } of inks) {
-                    ctx.fillStyle = color;
-                    ctx.beginPath();
-                    for (let k = 0; k < dots.length; k += 4) {
-                        const p = (t - dots[k + 3] * (DUR - GROW)) / GROW;
-                        if (p <= 0) continue;
-                        const x = dots[k], y = dots[k + 1], r = dots[k + 2] * ease(Math.min(p, 1));
-                        if (r < 0.15) continue;
-                        ctx.moveTo(x + r, y);
-                        ctx.arc(x, y, r, 0, 6.2832);
-                    }
-                    ctx.fill();
-                }
-                if (t < DUR) requestAnimationFrame(draw); else running = false;
-            };
-            const kick = () => { if (!running) { running = true; requestAnimationFrame(draw); } };
-            let rt;
-            window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); kick(); }, 120); });
-            kick();
-        };
-        if (img.complete && img.naturalWidth) develop();
-        else { img.addEventListener('load', develop, { once: true }); img.addEventListener('error', show, { once: true }); }
+    const pictures = [...document.querySelectorAll('img[data-cells]')];
+    if (reduce || !window.IntersectionObserver) pictures.forEach((img) => img.classList.add('printed'));
+    else {
+        const onScreen = new IntersectionObserver((entries) => entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            onScreen.unobserve(e.target);
+            arrive(e.target);
+        }), { threshold: 0.05 });
+        pictures.forEach((img) => { img.classList.add('waiting'); onScreen.observe(img); });
     }
 
     // Recordings: a closer crop on phones, and play only while on screen and if motion is welcome.
