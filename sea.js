@@ -1,89 +1,125 @@
-// Contact: a strip of the 404 page's sea under the lighthouse, with its light sweeping and the cargo ship
-// sailing past. The ship is a link to the full scene (sea.html).
+// Contact: the lighthouse and cargo ship are prints, standing in water made of the 404 page's moving characters.
+// The canvas lies over both pictures: it covers their feet with water and reflects them in the site's own ink.
+// The ship is a link to the full scene (sea.html).
 (() => {
     const cv = document.querySelector('.sea-strip'), link = document.querySelector('.ship');
-    const tower = document.querySelector('.plate'), foot = document.querySelector('.site-footer');
-    if (!cv || !tower) return;
+    const tower = { img: document.querySelector('.plate'), line: .944, left: .178, right: .833 };   // line: where the water meets each print
+    if (!cv || !link || !tower.img) return;
+    const ship = { img: link.querySelector('img'), line: .86, left: .044, right: .93 };
     const ctx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const RAMP = ' .,:;-=+*ox#%@', FONT = '"JetBrains Mono", Menlo, Consolas, monospace';
-    const NAVY = '#141C45', MID = '#4A5588', PALE = '#8690BE', RED = '#D93A12', LIGHT = '#F7F8FF';
-    const BOXES = [NAVY, RED, PALE, MID, NAVY, PALE];
-    const { sin, cos, round, floor } = Math;
-    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const RAMP = ' .,:;-=+*ox#%@', FONT = '"JetBrains Mono", Menlo, Consolas, monospace', PAPER = '#D5DAEF', LIGHT = '#F9FAFF';
+    const { sin, cos, round, floor, ceil, PI, min, max } = Math;
+    const clamp = (v, a, b) => min(b, max(a, v));
     const hash = (a, b) => { const s = sin(a * 127.1 + b * 311.7) * 43758.5453; return s - floor(s); };
-    const LENGTH = 45, HULL = 4;
+    const steps = (ink) => Array.from({ length: 17 }, (_, k) => `rgb(${[213, 218, 239].map((v, n) => round(v + (ink[n] - v) * k / 16)).join()})`);
+    const NAVY = steps([20, 28, 69]), RED = steps([217, 58, 18]);
 
-    let W = 0, H = 0, cw = 6, ch = 8, cols = 0, line = 0, deep = 0, lamp = null, reach = 0;
+    let W = 0, H = 0, cw = 5, ch = 7, cols = 0, rows = 0, sky = 0, foot = 0, reach = 0, small = false;
+
+    // How much ink a print has under each character: this is what the water reflects.
+    const measure = (o) => {
+        o.cols = max(1, round(o.w / cw)); o.rows = max(1, round(o.h / ch)); o.ink = null;
+        if (!o.img.complete || !o.img.naturalWidth) return;
+        const c = document.createElement('canvas'); c.width = o.cols; c.height = o.rows;
+        const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(o.img, 0, 0, o.cols, o.rows);
+        const d = g.getImageData(0, 0, o.cols, o.rows).data;
+        o.ink = Float32Array.from({ length: o.cols * o.rows }, (_, k) => d[k * 4 + 3] < 90 ? 0 : .3 + .7 * clamp((190 - d[k * 4]) / 150, 0, 1) * d[k * 4 + 3] / 255);
+    };
     const size = () => {
-        const dpr = Math.min(devicePixelRatio || 1, 2);
-        W = cv.clientWidth; H = cv.clientHeight;
+        const dpr = min(devicePixelRatio || 1, 2);
+        W = cv.clientWidth; H = cv.clientHeight; small = W <= 1000;
         cv.width = round(W * dpr); cv.height = round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        cw = clamp(W / 190, 4.4, 7); ch = cw * 1.32; cols = Math.ceil(W / cw);
+        cw = clamp(W / 220, 4, 6); ch = cw * 1.32; cols = ceil(W / cw); rows = ceil(H / ch);
         ctx.font = `700 ${cw * 1.66}px ${FONT}`; ctx.textBaseline = 'top';
-        const page = cv.getBoundingClientRect(), t = tower.getBoundingClientRect(), f = foot.getBoundingClientRect();
-        const h = Math.min(t.height, t.width * 1.5), w = h / 1.5, left = t.right - page.left - w, top = t.bottom - page.top - h;
-        line = round((top + h * .915) / ch);                      // the row where water meets the tower
-        deep = Math.max(6, floor((f.top - page.top) / ch) - line);
-        lamp = { x: left + w * .5, y: top + h * .175 };
-        const copy = document.querySelector('.inner-copy').getBoundingClientRect().right - page.left; // the light stops short of the words
-        reach = (lamp.x - (copy < lamp.x - 60 ? copy + 12 : 10)) / cw;
-        // Leave a tap area at least 44 pixels high on small screens.
-        link.style.width = LENGTH * cw + 'px'; link.style.height = Math.max(44, 15 * ch) + 'px';
+        const page = cv.getBoundingClientRect(), t = tower.img.getBoundingClientRect();
+        tower.h = min(t.height, t.width * 1.5); tower.w = tower.h / 1.5;
+        tower.x = t.right - page.left - tower.w; tower.y = t.bottom - page.top - tower.h;
+        foot = (tower.y + tower.h * tower.line) / ch; sky = foot - 3;
+        const room = tower.x + tower.w * tower.left - (small ? 12 : 40);
+        const air = foot * ch - (document.querySelector('.contact-list').getBoundingClientRect().bottom - page.top) - 12;  // stays below the links
+        ship.w = min(room * (small ? 1 : .7), 510, max(120, air / ship.line / .44)); ship.h = ship.w * .44; ship.x = small ? 4 : max(24, room * .24);
+        link.style.width = ship.w + 'px';
+        measure(tower); measure(ship);
+        const words = document.querySelector('.inner-copy').getBoundingClientRect(), lamp = tower.x + tower.w * .47;   // the light stops short of the words
+        reach = (lamp - (words.right - page.left < lamp - 60 ? words.right - page.left + 12 : 10)) / cw;
     };
 
     const put = (k, i, j, color) => { ctx.fillStyle = color; ctx.fillText(k, i * cw, j * ch); };
-    const wave = (i, t) => line + round(.9 * sin(i * .085 + t * .9) + .6 * sin(i * .19 - t * 1.2));
+    const at = (o, x, y) => y < 0 || y >= o.rows || x < 0 || x >= o.cols || !o.ink ? 0 : o.ink[y * o.cols + x];
+    const mirror = (o, left, squeeze, i, d, t) => at(o, i - left + round(sin(d * .95 - t * 1.5) * (.4 + d * .11) + sin(d * .41 + t * .7) * d * .05), round(o.line * o.rows - d * squeeze));
+    const seen = (o, t) => { if (o.img.classList.contains('printed') && o.ink) o.since ??= t; return still ? 1 : o.since === undefined ? 0 : min(1, (t - o.since) / 1.2); };
 
-    const ship = (at, base, t) => {
-        const top = base - HULL;
-        for (let i = 0; i < LENGTH; i++) {
-            const x = at + i;
-            for (let j = 0; j < HULL; j++) if (i >= j * .8 && i <= LENGTH - 1 - j * 1.1) put(j === 0 ? '@' : j === HULL - 1 ? '=' : '#', x, top + j, j === HULL - 1 ? RED : NAVY);
-            if (i > 8 && i < LENGTH - 5 && (i - 9) % 4 !== 3) {   // containers
-                const stack = floor((i - 9) / 4), high = 2 + floor(hash(stack, 7) * 2.99);
-                for (let j = 0; j < high * 2; j++) put(j % 2 ? '=' : '#', x, top - 1 - j, BOXES[floor(hash(stack * 3 + 1, (j >> 1) * 5 + 2) * 6)]);
+    const water = (i, j, t) => {
+        const d = (j - sky) / (rows - sky), n = j - foot, f = 1 / (.35 + d * .62);
+        const w = sin(i * cw / 330 * 9 * f + t * 1.1 + sin(d * 16 - t * .9) * 1.6) * sin(d * 25 * f + t * 1.3);
+        const out = clamp((1 - d) / .62, 0, 1);                   // fades into the paper, as the column does
+        if (hash(i, j) > out * 1.5) return;
+        let v = .13 + .22 * w, c = .3, red = false;
+        if (n >= 0 && sin(j * 2.1 + t * 1.2 + sin(i * .22) * 1.2) < .74) {
+            let p = hash(j, i) < ship.seen ? mirror(ship, ship.i, .95, i, n, t) : 0;
+            if (!p && hash(j, i) < tower.seen) {
+                const q = tower.h * .93 / (H * 1.02 - foot * ch), up = tower.line - n * q / tower.rows;
+                p = mirror(tower, tower.i, q, i, n, t);
+                red = p > 0 && up > .175 && up < .235 && Math.abs(i * cw - tower.x - tower.w * .502) < tower.w * .05;   // the lamp
             }
-            if (i > 1 && i < 7) for (let j = 1; j < 8; j++) put(j === 6 ? '-' : 'x', x, top - j, j === 6 ? RED : MID);
+            if (p) { v = red ? .8 : .16 + .62 * p + .13 * w; c = red ? 1 : .42 + .55 * p; }
         }
-        put('|', at + 4, top - 8, NAVY); put('|', at + 4, top - 9, NAVY);
-        put(still || sin(t * 3) > -.2 ? 'o' : '.', at + 4, top - 10, RED);
+        const k = RAMP[clamp(floor(v * 13.99), 0, 13)];
+        if (k !== ' ') put(k, i, j, (red ? RED : NAVY)[round(16 * c * (.25 + .75 * out))]);
+    };
+    // Behind the pictures: open water between the horizon and their feet stays off the prints.
+    const behind = (i, j) => [ship, tower].some((o) => {
+        const x = i - o.i, y = round(o.line * o.rows + j - foot);
+        return o.ink ? at(o, x, y) || at(o, x + 1, y) || at(o, x - 1, y) || at(o, x, y + 1) : x >= o.left * o.cols - 1 && x <= o.right * o.cols + 1;
+    });
+    // In front: water closes over the foot of a print.
+    const lap = (o, x, t) => {
+        const from = max(0, floor((x + o.w * o.left) / cw) - 1), to = min(cols - 1, ceil((x + o.w * o.right) / cw) + 1), end = ceil(foot + o.h * (1 - o.line) / ch) + 2;
+        for (let i = from; i <= to; i++) {
+            const y = foot + .42 * sin(i * .27 - t * 1.7) + .3 * sin(i * .11 + t);
+            ctx.fillStyle = PAPER; ctx.fillRect(floor(i * cw), y * ch, ceil(cw) + 1, (end - y) * ch);
+            put(hash(i, floor(t * 3)) > .35 ? 'x' : '*', i, y, NAVY[13]);
+            for (let j = ceil(y + .8); j < end; j++) water(i, j, t);
+        }
+        return [from + 1, to - 1];
     };
 
     const draw = (t) => {
         ctx.clearRect(0, 0, W, H);
+        const x = ship.x + (still ? 0 : sin(t * .11) * (small ? 3 : 8));
+        ship.i = round(x / cw); tower.i = round(tower.x / cw); ship.seen = seen(ship, t); tower.seen = seen(tower, t);
+        link.style.transform = `translate(${x}px, ${foot * ch - ship.h * ship.line + sin(t * .9) * 1.4}px) rotate(${sin(t * .7) * .34}deg)`;
         // The light: loose characters that thin out with distance
-        if (tower.classList.contains('printed') && !document.querySelector('.is-apart')) {
-            const angle = Math.PI + sin(t * .45) * .5;
-            for (let r = 7; r < reach; r++) for (let k = -2; k <= 2; k++) {
-                const a = angle + k * .028, i = round(lamp.x / cw + cos(a) * r), j = round((lamp.y - sin(a) * r * cw * .55) / ch), f = 1 - r / reach;
-                if (hash(i, j + floor(t * 4)) < f * .75) put(f > .6 ? '+' : f > .3 ? '-' : '.', i, j, LIGHT);
+        if (tower.img.classList.contains('printed') && !document.querySelector('.is-apart')) {
+            const angle = PI + .06 + sin(t * .4) * .14, lx = (tower.x + tower.w * .47) / cw, ly = (tower.y + tower.h * .208) / ch;
+            for (let r = tower.w * .06 / cw; r < reach; r++) for (let k = -2; k <= 2; k++) {
+                const a = angle + k * .03, i = round(lx + cos(a) * r), j = round(ly - sin(a) * r * .75), f = 1 - r / reach;
+                if (hash(i, j + floor(t * 4)) < f * .7) put(f > .6 ? '+' : f > .3 ? '-' : '.', i, j, LIGHT);
             }
         }
-        const at = still ? round(cols * .12) : round((t * 2.1 + cols * .12) % (cols + LENGTH + 12)) - (t * 2.1 + cols * .12 >= cols + LENGTH + 12 ? LENGTH : 0);
-        const base = wave(at + LENGTH / 2, t);
-        ship(at, base, t);
-        link.style.transform = `translate(${at * cw}px, ${base * ch - link.offsetHeight}px)`;
-        // Water, thinning toward the bottom
         for (let i = 0; i < cols; i++) {
-            const top = wave(i, t);
-            ctx.clearRect(i * cw, top * ch, cw + .5, H);
-            put('x', i, top, NAVY);
-            for (let j = top + 1; j < line + deep; j++) {
-                const d = j - line, fade = (d / deep) ** 2;
-                if (hash(i, j) < fade) continue;
-                const v = .42 + .34 * sin(i * .3 / (1 + d * .12) + t * 1.1 + sin(d * 1.7 - t) * 1.5) + .16 * sin(d * 2.3 + t);
-                const k = RAMP[clamp(floor(v * 10), 0, 9)];
-                if (k !== ' ') put(k, i, j, v > .62 && fade < .5 ? MID : PALE);
-            }
+            const y = sky + .45 * sin(i * .085 + t * .8) + .3 * sin(i * .19 - t);
+            if (!behind(i, floor(y))) put('-', i, y, NAVY[7]);
+            for (let j = ceil(y + .8); j < rows; j++) if (j > foot + 1 || !behind(i, j)) water(i, j, t);
+        }
+        lap(tower, tower.x, t);
+        const [stern, bow] = lap(ship, x, t);
+        for (let n = 0; n < 8; n++) {                             // bow wave, then wake
+            const f = (t * .8 + n / 8) % 1;
+            put(f < .4 ? '*' : f < .75 ? '+' : '.', round(bow + f * 4), foot - round(sin(f * PI) * 1.4 - f * 1.2), NAVY[12]);
+        }
+        for (let n = 0; n < 34; n++) {
+            const f = (t * .14 + hash(n, 3)) % 1, i = round(stern - 1 - f * (small ? 14 : 40)), j = foot + round((hash(n, 5) - .3) * 3.2 * f);
+            if (i >= 0 && hash(n, floor(t * 3)) > f * .7) put(f < .3 ? 'x' : f < .6 ? '+' : '-', i, j, NAVY[f < .5 ? 10 : 6]);
         }
     };
 
-    let last = 0, clock = 0;
+    let last = 0, clock = 3;
     const tick = (now) => {
         requestAnimationFrame(tick);
-        if (now - last < 70) return;
-        clock += Math.min(now - last, 140) / 1000;                // a hidden tab doesn't make the ship jump
+        if (now - last < 66) return;
+        clock += min(now - last, 130) / 1000;                     // a hidden tab doesn't make the sea jump
         last = now;
         draw(clock);
     };
@@ -91,5 +127,6 @@
     again();
     new ResizeObserver(again).observe(cv);
     addEventListener('load', again);
-    if (still) tower.addEventListener('printed', again); else requestAnimationFrame(tick);
+    for (const o of [tower, ship]) o.img.addEventListener('load', again);
+    if (!still) requestAnimationFrame(tick);
 })();
