@@ -16,7 +16,7 @@
         helmet: { crest: true },                                                 // a breeze, and the cursor brushes the hair
         lighthouse: { lamp: [.45, .178, .554, .232] },                           // the lamp lights up; the beam is in sea.js
         ship: { size: 46 },                                                      // gets under way, in sea.js
-        t38: { size: 38, pad: .24, stream: { rate: 70, long: [10, 30], go: [-1, .138], speed: .85 } },    // air tears them off towards the tail
+        t38: { size: 34, pad: .16, stream: { air: true, rate: 30, long: [5, 10], go: [-1, .138], speed: .3 } },    // air runs back over the skin; a few short wisps leave the trailing edges
         // no weight: characters drift away, the same on all three so that side stays calm
         satellite: { size: 38, pad: .24, stream: DRIFT }, tank: { size: 38, pad: .24, stream: DRIFT }, car: { size: 38, pad: .24, stream: DRIFT }
     };
@@ -61,11 +61,23 @@
 
         // Loosened characters, moving over the same grid the picture is typed on.
         const s = kind.stream, runs = new Map(); let drops = [], due = 0, made = 0;
+        // In the air: how far back and how far across the flow each character sits, and which ones have nothing behind them.
+        const aft = [];
+        if (s && s.air) {
+            const cw = (x1 - x0) / cols, cell = (y1 - y0) / rows / ratio / cw;                            // a cell's height in cell widths
+            for (const c of cells) {
+                c.back = c.i * s.go[0] + c.j * cell * s.go[1]; c.lane = floor((c.j * cell * -s.go[0] + c.i * s.go[1]) / cell + .5);
+                let open = true;
+                for (let q = 1; q < 7 && open; q++) open = !solid.has(floor(c.j + .5 + q * s.go[1] / cell) * 1000 + c.i - q);
+                if (open) aft.push(c);
+            }
+        }
         const pour = (dt, a) => {
             const H = a.h / a.w, reach = (kind.size || .125 * a.h) / a.w;
             if (on && at && !still && all < .1) for (due += dt * s.rate; due > 1; due--) {
                 const n = ++made, long = round(s.long[0] + (s.long[1] - s.long[0]) * hash(n, 4));
-                const x = at[0] + (hash(n, 1) - .5) * 1.5 * reach, y = at[1] + (hash(n, 2) - .5) * 1.5 * reach / H;
+                let x = at[0] + (hash(n, 1) - .5) * 1.5 * reach, y = at[1] + (hash(n, 2) - .5) * 1.5 * reach / H;
+                if (s.air) { const c = aft[floor(hash(n, 1) * aft.length)]; if (abs(c.y - at[1] - (at[0] - c.x) * s.go[1] / H) * H > reach * 1.5) continue; x = c.x; y = c.y; }   // only behind where you point
                 if (!solid.has(floor((y - y0) / (y1 - y0) * rows) * 1000 + floor((x - x0) / (x1 - x0) * cols))) continue;
                 const q = hash(n, 5) * 6.283, go = s.float ? [cos(q), sin(q)] : s.go;
                 drops.push({ x, y, go, v: s.speed * (.7 + .6 * hash(n, 3)), long, age: 0 });
@@ -75,8 +87,8 @@
             drops = drops.filter((p) => {
                 p.age += dt;
                 p.x += p.go[0] * p.v * dt; p.y += p.go[1] * p.v * dt / H;
-                const life = s.float ? 2.6 : 1.2, fade = clamp((life - p.age) / (life * .5));
-                for (let q = 0; q < p.long; q++) mark(p.x - p.go[0] * q * cw, p.y - p.go[1] * q * cw / H, fade * (1 - q / p.long * .75));
+                const life = s.float ? 2.6 : .45, fade = clamp((life - p.age) / (life * .5));
+                for (let q = 0; q < p.long; q++) mark(p.x - p.go[0] * q * cw, p.y - p.go[1] * q * cw / H, fade * (s.air ? .62 : 1) * (1 - q / p.long * .75));
                 return p.age < life;
             });
         };
@@ -127,7 +139,11 @@
                     c.glow += (g - c.glow) * min(1, dt * 9);                       // heaviest under the cursor
                     if (g > .03 + .16 * c.h) c.heat = 1;
                 } else
-                if (on && at) c.heat = max(c.heat, clamp(1.6 * (1 - hypot((c.x - at[0]) * box.w, (c.y - at[1]) * box.h) / size)));
+                if (on && at) {
+                    let dx = (c.x - at[0]) * box.w, dy = (c.y - at[1]) * box.h;
+                    if (s && s.air) { const back = dx * s.go[0] + dy * s.go[1]; dy = (dy * -s.go[0] + dx * s.go[1]) * 1.15; dx = back > 0 ? back * .5 : back * 1.2; }   // drawn out towards the tail
+                    c.heat = max(c.heat, clamp(1.6 * (1 - hypot(dx, dy) / size)));
+                }
                 const k = max(c.heat, c.lamp ? lit * 1.2 : 0);
                 c.k = k > c.h * .96 + .02 || c.h < all; c.run = 0;
                 if (c.k) busy = true;
@@ -142,7 +158,7 @@
             for (const c of cells) if (c.k) { const X = snap(ox + c.i * cw), Y = snap(oy + c.j * ch); ctx.clearRect(X, Y, snap(ox + (c.i + 1) * cw) - X, snap(oy + (c.j + 1) * ch) - Y); }
             for (const c of cells) if (c.k) {
                 let v = c.tone, [r, g, b] = c.rgb;
-                if (!still && c.h >= all) v += .05 * sin(t * 5 + c.h * 40);
+                if (!still && c.h >= all) v += s && s.air ? .2 * sin(c.back * .42 - t * 13 + hash(c.lane, 9) * 6.3) : .05 * sin(t * 5 + c.h * 40);   // streaks sliding back, each line in its own time
                 if (c.long) {                                               // never so faint that the lit side looks rubbed out, and inked where the cursor is
                     const m = ease(c.glow * 1.5); v = max(v, .2) + (.16 + .1 * v) * m;
                     r += (INK[0] - r) * (.25 + .6 * m); g += (INK[1] - g) * (.25 + .6 * m); b += (INK[2] - b) * (.25 + .6 * m);
