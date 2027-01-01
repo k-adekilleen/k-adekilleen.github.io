@@ -22,7 +22,7 @@
     <link rel="icon" href="/favicon.ico?v=4" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
-    <link rel="stylesheet" href="/style.css?v=58">
+    <link rel="stylesheet" href="/style.css?v=59">
     <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-inner">
@@ -33,7 +33,11 @@
         <div class="inner-copy">
             <h1 class="title">About</h1>
             <p class="intro">I grew up in Texas, studied business and engineering at MIT, then spent a year at Cambridge reading for an MPhil in Technology Policy. Today I&rsquo;m an analyst at a maritime logistics startup.</p>
-            <h2 class="list-label">Experience</h2>
+            <div class="list-tabs">
+                <h2 class="list-label"><button type="button" aria-pressed="true">Experience</button></h2>
+                <button type="button" aria-pressed="false">Off the clock</button>
+            </div>
+            <div class="lists">
             <ul class="ledger experience">
                 <li><span class="when">2026&ndash;</span><span><span class="org">Stealth startup</span><span class="role">, Analyst</span></span></li>
                 <li><span class="when">2026</span><span><span class="org">Jaguar Land Rover</span><span class="role">, Strategy Analyst</span></span></li>
@@ -44,9 +48,16 @@
                 <li><span class="when">2023</span><span><span class="org">Microsoft</span><span class="role">, Technical PM Intern</span></span></li>
                 <li><span class="when">2022</span><span><span class="org">IBM</span><span class="role">, Product Manager Intern</span></span></li>
             </ul>
+            <!-- Off the clock: edit these three rows -->
+            <ul class="ledger away">
+                <li><span class="when">Reading</span><span><span class="org">Mistborn</span><span class="role">, Brandon Sanderson</span></span></li>
+                <li><span class="when">Watching</span><span class="org">Dune: Part Three, Avengers: Doomsday</span></li>
+                <li><span class="when">Following</span><span class="org">Formula 1</span></li>
+            </ul>
+            </div>
         </div>
     </main>
-    <script src="/main.js?v=51"></script>
+    <script src="/main.js?v=52"></script>
     <script src="/apart.js?v=3"></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "81fe6891e5014bb4a3623ca3ea781696"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

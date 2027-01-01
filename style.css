@@ -36,14 +36,14 @@ li { list-style: none; }
 /* The one link hover, everywhere: a red line draws from left to right, and the word stays as it is.
    Links inside text rest on a thin red line (--rest) so they read as links. */
 a { color: inherit; text-decoration: none; }
-.site-nav a, .home-copy a, .contact-list a, .objects a span, .source a, .picker button span {
+.site-nav a, .list-tabs button, .home-copy a, .contact-list a, .objects a span, .source a, .picker button span {
     --rest: 0%;
     padding-bottom: 4px;
     background: linear-gradient(var(--mark, var(--accent)), var(--mark, var(--accent))) 0 100% / 0 2px no-repeat, linear-gradient(var(--mark, var(--accent)), var(--mark, var(--accent))) 0 100% / var(--rest) 1px no-repeat;
     transition: background-size .28s cubic-bezier(.3, 0, .2, 1);
 }
 .home-copy a, .contact-list a, .source a { --rest: 100%; padding-bottom: 2px; }
-.site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"],
+.site-nav a:hover, .site-nav a:focus-visible, .list-tabs [aria-pressed="false"]:hover, .site-nav a[aria-current="page"],
 .home-copy a:hover, .home-copy a:focus-visible, .contact-list a:hover, .contact-list a:focus-visible,
 .objects a:hover span, .objects a:focus-visible span, .source a:hover, .source a:focus-visible,
 .picker button:hover span { background-size: 100% 2px, var(--rest) 1px; }
@@ -101,6 +101,17 @@ main { position: relative; z-index: 1; flex: 1; display: grid; grid-template-col
 .experience .when { color: var(--accent-text); }
 .org { font-family: var(--serif); font-size: 17.5px; }
 .role { font-size: 13px; color: var(--ink-2); }
+
+/* About: Experience and Off the clock share one place, so the page never changes height */
+.list-tabs { display: flex; justify-content: space-between; align-items: baseline; margin-top: 36px; padding-bottom: 6px; }
+.list-tabs .list-label { margin: 0; padding: 0; }
+.list-tabs button { margin: 0; border: 0; padding: 0 0 2px; font: inherit; font-size: 14px; color: var(--ink-2); background-color: transparent; cursor: pointer; }
+.list-tabs > button { font-size: 13px; }
+.list-tabs [aria-pressed="false"] { color: #59618A; }
+.list-tabs [aria-pressed="false"]:hover, .list-tabs > [aria-pressed="true"] { color: var(--ink); }
+.js .lists { display: grid; align-items: start; }
+.js .lists .ledger { grid-area: 1 / 1; transition: opacity .3s, visibility .3s; }
+.js .lists:not(.off) .away, .js .lists.off .experience { opacity: 0; visibility: hidden; }
 
 /* Research: three objects in a row. */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

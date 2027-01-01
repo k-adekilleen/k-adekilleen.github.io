@@ -92,6 +92,13 @@
         pictures.forEach((img) => { img.classList.add('waiting'); onScreen.observe(img); });
     }
 
+    // About: swap Experience for Off the clock, and back.
+    const tabs = [...document.querySelectorAll('.list-tabs button')], lists = document.querySelector('.lists');
+    tabs.forEach((tab, n) => tab.addEventListener('click', () => {
+        lists.classList.toggle('off', n === 1);
+        tabs.forEach((t) => t.setAttribute('aria-pressed', t === tab));
+    }));
+
     // Recordings: a closer crop on phones, and play only while on screen and if motion is welcome.
     document.querySelectorAll('.demo video').forEach((v) => {
         if (v.dataset.phonePoster && matchMedia('(max-width: 600px)').matches) v.poster = v.dataset.phonePoster;
