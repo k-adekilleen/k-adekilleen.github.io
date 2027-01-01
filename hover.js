@@ -10,17 +10,87 @@
 
     // All places are fractions of the picture. size: how wide the patch under the cursor is, in pixels or as a share of the height.
     // stream: where loosened characters go. rate per second, speed in picture widths per second, long in characters.
+    const DRIFT = { rate: 34, long: [1, 1], float: true, speed: .1 };
     const KIND = {
-        column: { stream: { rate: 24, long: [5, 14], down: true } },             // stone dust runs down the grooves
+        column: { twist: true },                                                 // the cursor turns the shaft; the grooves wind up and spring back
         helmet: { crest: true },                                                 // a breeze, and the cursor brushes the hair
         lighthouse: { lamp: [.45, .178, .554, .232] },                           // the lamp lights up; the beam is in sea.js
-        ship: { size: 46 },                                                      // gets under way: smoke, bow wave and wake are in sea.js
+        ship: { size: 46 },                                                      // gets under way, in sea.js
         t38: { size: 38, pad: .24, stream: { rate: 70, long: [10, 30], go: [-1, .138], speed: .85 } },    // air tears them off towards the tail
-        car: { size: 38, pad: .24, stream: { rate: 60, long: [6, 20], go: [-1, -.06], speed: .85 } },
-        satellite: { size: 38, pad: .24, stream: { rate: 34, long: [1, 1], float: true, speed: .1 } }, // no weight: they drift away
-        tank: { size: 38, treads: [[.255, .385], [.80, .945]] }                  // the tracks roll
+        // no weight: characters drift away, the same on all three so that side stays calm
+        satellite: { size: 38, pad: .24, stream: DRIFT }, tank: { size: 38, pad: .24, stream: DRIFT }, car: { size: 38, pad: .24, stream: DRIFT }
     };
     const CREST = [335 / 700, 610 / 1050], A0 = -.34, A1 = 2.52, LOCKS = 76;     // the helmet's crest: centre of its arc, its two ends, strands
+
+    // The column's shaft, printed again while it is twisted: the geometry and the two ink screens of tools/pictures/column.py, in a shader.
+    // The dots stay where they are and only the grooves move, so it reads as the same print.
+    const shaft = () => {
+        const N = 64, TOP = 318, END = 1452, CX = 501, half = (y) => 204 + 33 * Math.pow(clamp((y - TOP) / 1182), 1.15);
+        const turn = new Float32Array(N), speed = new Float32Array(N); let gl, lost = false, loc, size = 0, was = null;
+        const cv = document.createElement('canvas');
+        const start = () => {
+            gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+            if (!gl) { lost = true; return; }
+            const program = gl.createProgram(), add = (type, source) => { const o = gl.createShader(type); gl.shaderSource(o, source); gl.compileShader(o); gl.attachShader(program, o); };
+            add(gl.VERTEX_SHADER, 'attribute vec3 a; varying vec2 at; varying float turn; void main() { at = a.xy; turn = a.z; gl_Position = vec4((a.x - 250.) / 250. - 1., 1. - (a.y - 318.) / 567., 0, 1); }');
+            add(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 at; varying float turn; uniform float px;
+                float ink(float tone, float cell, float c, float s, float gain) {
+                    vec2 p = at * 1.4, q = vec2(p.x * c + p.y * s, p.y * c - p.x * s) / cell;
+                    float d = clamp((sqrt(max(tone, 0.) / 3.14159) * gain - length(q - floor(q + .5))) * cell * px + .5, 0., 1.);
+                    return mix(d, 1., smoothstep(.80, .985, tone)) * smoothstep(.0, .06, tone);
+                }
+                void main() {
+                    float u = (at.x - 501.) / (204. + 33. * pow(clamp((at.y - 318.) / 1182., 0., 1.), 1.15));
+                    if (abs(u) >= .992) discard;
+                    float th = asin(u), q = (th - turn) * 3.18310 + .5, p = fract(q) * 2. - 1., end = smoothstep(320., 348., at.y + 10. * p * p), na = th - p * .95 * end;
+                    float lit = clamp(dot(vec2(sin(na), cos(na)), vec2(-.62, .66)) / .99879, 0., 1.);
+                    float t = 1.02 - 1.22 * pow(lit, 1.05) + .16 * smoothstep(.1, 1.1, u) + .1 * end * (1. - p * p) - (u < .55 ? .22 * end * exp(-pow((abs(p) - 1.) / .07, 2.)) : 0.) + .35 * exp(-pow((at.y - 318.) / 14., 2.));
+                    t = clamp(t, .015, 1.);
+                    float fade = 1. - smoothstep(860., 1452., at.y), navy = ink(t * fade, 6., .96593, .25882, 1.14), silver = ink(clamp(t * 1.9 + .06, 0., .97) * fade, 6.3, .70711, .70711, 1.2);
+                    vec3 c = mix(mix(vec3(213., 218., 239.), vec3(156., 157., 160.), silver), vec3(20., 28., 69.), navy) / 255.;
+                    float k = smoothstep(.004, .03, abs(turn));
+                    gl_FragColor = vec4(c * k, k);
+                }`);
+            gl.linkProgram(program); if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { lost = true; return; }
+            gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+            const a = gl.getAttribLocation(program, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0); loc = gl.getUniformLocation(program, 'px');
+            cv.addEventListener('webglcontextlost', () => { lost = true; });
+        };
+        const row = (y) => (y * 1500 - TOP) / (END - TOP) * (N - 1), angle = (x, y) => Math.asin(max(-.95, min(.95, (x * 1000 - CX) / half(y * 1500))));
+        const at = (y) => { const r = max(0, min(N - 1.001, row(y))), i = floor(r); return turn[i] + (turn[i + 1] - turn[i]) * (r - i); };
+        return {
+            turn(dt, p) {
+                let drag = 0, r = 0, most = 0;
+                if (p) { const a = angle(p[0], p[1]); r = row(p[1]); if (was !== null) drag = max(-14, min(14, (a - was) / max(dt, .008))); was = a; } else was = null;
+                for (let q = 0; q < 4; q++) {                                    // a wave of torsion runs along the stone, held at the capital
+                    const h = dt / 4;
+                    for (let i = 1; i < N; i++) {
+                        const next = i < N - 1 ? turn[i + 1] : turn[i - 1], g = Math.exp(-(((i - r) / 6) ** 2));
+                        speed[i] += ((turn[i - 1] + next - 2 * turn[i]) * 1500 - turn[i] * 16 - speed[i] * 2.4 + (abs(drag) > .2 ? (drag - speed[i]) * g * 16 : 0)) * h;
+                    }
+                    for (let i = 1; i < N; i++) { turn[i] = max(-1.5, min(1.5, turn[i] + speed[i] * h)); most = max(most, abs(turn[i]), abs(speed[i]) * .1); }
+                }
+                if (most < .004) { turn.fill(0); speed.fill(0); }
+                return most > .004;
+            },
+            nudge(p) { const r = row(p[1]); for (let i = 1; i < N; i++) speed[i] += 9 * Math.exp(-(((i - r) / 9) ** 2)); },
+            print(ctx, a, d) {
+                if (!gl && !lost) start();
+                if (lost) return;
+                const w = round(a.w * .5 * d), h = round(a.h * .756 * d);
+                if (size !== w * 1e4 + h) { cv.width = w; cv.height = h; size = w * 1e4 + h; gl.viewport(0, 0, w, h); gl.uniform1f(loc, a.w * d / 1400); }
+                const v = []; for (let i = 0; i < N; i++) { const y = TOP + (END - TOP) * i / (N - 1); v.push(250, y, turn[i], 750, y, turn[i]); }
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, N * 2);
+                ctx.drawImage(cv, .25 * a.w, .212 * a.h, .5 * a.w, .756 * a.h);
+            },
+            tone(x, y) {                                                         // the same shading, for the characters
+                const Y = y * 1500, u = (x * 1000 - CX) / half(Y), w = y > .215 && y < .968 ? at(y) : 0;
+                if (lost || abs(w) < .004 || abs(u) > .99) return null;
+                const th = Math.asin(u), q = (th - w) * 3.1831 + .5, p = (q - floor(q)) * 2 - 1, na = th - p * .95, lit = clamp((-.62 * sin(na) + .66 * cos(na)) / .99879);
+                return { v: clamp(1.02 - 1.22 * lit + .16 * ease((u - .1))) * (1 - ease((Y - 860) / 592)) + .06, k: clamp(abs(w) / .03) };
+            }
+        };
+    };
 
     const attach = (img) => {
         const name = img.getAttribute('src').match(/([a-z0-9]+)\.(webp|png)/)[1], kind = KIND[name] || { size: 38 };   // a new picture gets the plain hover
@@ -33,7 +103,6 @@
             const navy = (v >> 2) / 7, silver = (v & 3) / 3, dark = min(1, navy * 1.25), x = x0 + (i + .5) / cols * (x1 - x0), y = y0 + (j + .5) / rows * (y1 - y0);
             const c = { i, j, x, y, tone: navy * .92 + silver * .42 + .06, rgb: [128 - 108 * dark, 136 - 108 * dark, 176 - 107 * dark], h: hash(i, j), heat: 0, run: 0, k: false };
             c.lamp = !!kind.lamp && x > kind.lamp[0] && y > kind.lamp[1] && x < kind.lamp[2] && y < kind.lamp[3];
-            c.tread = !!kind.treads && y > .83 && kind.treads.some(([a, b]) => x > a && x < b);
             cells.push(c); solid.set(j * 1000 + i, c);
         }
 
@@ -60,31 +129,19 @@
 
         // Loosened characters, moving over the same grid the picture is typed on.
         const s = kind.stream, runs = new Map(); let drops = [], due = 0, made = 0;
-        const half = (y) => .2076 + (y - .22) * .04;                             // the column's shaft widens a little towards the base
         const pour = (dt, a) => {
             const H = a.h / a.w, reach = (kind.size || .125 * a.h) / a.w;
             if (on && at && !still && all < .1) for (due += dt * s.rate; due > 1; due--) {
                 const n = ++made, long = round(s.long[0] + (s.long[1] - s.long[0]) * hash(n, 4));
-                if (s.down) {
-                    const u = (at[0] - .5) / half(at[1]) + (hash(n, 1) - .5) * .8;
-                    if (at[1] > .2 && abs(u) < .97) drops.push({ u, y: max(.225, at[1] + (hash(n, 2) - .3) * .08), v: .1 + .1 * hash(n, 3), long, age: 0 });
-                } else {
-                    const x = at[0] + (hash(n, 1) - .5) * 1.5 * reach, y = at[1] + (hash(n, 2) - .5) * 1.5 * reach / H;
-                    if (!solid.has(floor((y - y0) / (y1 - y0) * rows) * 1000 + floor((x - x0) / (x1 - x0) * cols))) continue;
-                    const q = hash(n, 5) * 6.283, go = s.float ? [cos(q), sin(q)] : s.go;
-                    drops.push({ x, y, go, v: s.speed * (.7 + .6 * hash(n, 3)), long, age: 0 });
-                }
+                const x = at[0] + (hash(n, 1) - .5) * 1.5 * reach, y = at[1] + (hash(n, 2) - .5) * 1.5 * reach / H;
+                if (!solid.has(floor((y - y0) / (y1 - y0) * rows) * 1000 + floor((x - x0) / (x1 - x0) * cols))) continue;
+                const q = hash(n, 5) * 6.283, go = s.float ? [cos(q), sin(q)] : s.go;
+                drops.push({ x, y, go, v: s.speed * (.7 + .6 * hash(n, 3)), long, age: 0 });
             }
             runs.clear();
-            const mark = (x, y, k) => { const i = floor((x - x0) / (x1 - x0) * cols), j = floor((y - y0) / (y1 - y0) * rows), id = (j + 400) * 2000 + i + 400, was = runs.get(id); if (!was || was.k < k) runs.set(id, { i, j, k }); };
-            const ch = (y1 - y0) / rows, cw = (x1 - x0) / cols;
+            const cw = (x1 - x0) / cols, mark = (x, y, k) => { const i = floor((x - x0) / (x1 - x0) * cols), j = floor((y - y0) / (y1 - y0) * rows), id = (j + 400) * 2000 + i + 400, was = runs.get(id); if (!was || was.k < k) runs.set(id, { i, j, k }); };
             drops = drops.filter((p) => {
                 p.age += dt;
-                if (s.down) {
-                    p.v += dt * .42; p.y += p.v * dt;
-                    for (let q = 0; q < p.long; q++) { const y = p.y - q * ch, x = .5 + p.u * half(y), k = 1 - q / p.long * .85; if (y > .955 || y < .222) continue; mark(x, y, k); if (q > 1 && p.long > 8) mark(x + cw, y, k * .75); }
-                    return p.y - p.long * ch < .955;
-                }
                 p.x += p.go[0] * p.v * dt; p.y += p.go[1] * p.v * dt / H;
                 const life = s.float ? 2.6 : 1.2, fade = clamp((life - p.age) / (life * .5));
                 for (let q = 0; q < p.long; q++) mark(p.x - p.go[0] * q * cw, p.y - p.go[1] * q * cw / H, fade * (1 - q / p.long * .75));
@@ -121,6 +178,8 @@
             });
         };
 
+        const twist = kind.twist && !still ? shaft() : null;
+
         const draw = (dt) => {
             const t = clock += dt, box = cv ? cv.a : area(), size = kind.size || .125 * box.h;
             let busy = on;
@@ -129,10 +188,11 @@
             if (name === 'lighthouse' || name === 'ship') { img.dataset.lit = ease(lit).toFixed(3); if (at) img.dataset.aim = ((at[1] - .4) * .55).toFixed(3); }
             if (s) { pour(dt, box); if (drops.length) busy = true; }
             if (kind.crest && !still && blow(dt)) busy = true;
+            if (twist && twist.turn(dt, on ? at : null)) busy = true;
             for (const c of cells) {
                 c.heat = max(0, c.heat - dt / 1.15);
                 if (on && at) c.heat = max(c.heat, clamp(1.6 * (1 - hypot((c.x - at[0]) * box.w, (c.y - at[1]) * box.h) / size)));
-                const k = max(c.heat, c.lamp ? lit * 1.2 : 0, c.tread ? lit * 1.1 : 0);
+                const k = max(c.heat, c.lamp ? lit * 1.2 : 0);
                 c.k = k > c.h * .96 + .02 || c.h < all; c.run = 0;
                 if (c.k) busy = true;
             }
@@ -141,14 +201,14 @@
             const { a, d, p } = cv, cw = (x1 - x0) * a.w / cols, ch = (y1 - y0) * a.h / rows, ox = x0 * a.w, oy = y0 * a.h, loose = [];
             for (const r of runs.values()) { const c = solid.get(r.j * 1000 + r.i); if (c && r.i >= 0 && r.i < cols) { if (r.k > .12) { c.run = r.k; c.k = true; } } else loose.push(r); }
             ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(d, 0, 0, d, p * d, p * d);
-            ctx.drawImage(img, 0, 0, a.w, a.h); ctx.font = `700 ${cw * 1.66}px ${FONT}`; ctx.textBaseline = 'top';
+            ctx.drawImage(img, 0, 0, a.w, a.h); if (twist) twist.print(ctx, a, d); ctx.font = `700 ${cw * 1.66}px ${FONT}`; ctx.textBaseline = 'top';
             const snap = (v) => round((v + p) * d) / d - p, type = (v) => RAMP[max(1, min(13, floor(v * 13.99)))];
             for (const c of cells) if (c.k) { const X = snap(ox + c.i * cw), Y = snap(oy + c.j * ch); ctx.clearRect(X, Y, snap(ox + (c.i + 1) * cw) - X, snap(oy + (c.j + 1) * ch) - Y); }
             for (const c of cells) if (c.k) {
                 let v = c.tone, [r, g, b] = c.rgb;
                 if (!still && c.h >= all) v += .05 * sin(t * 5 + c.h * 40);
+                if (twist) { const w = twist.tone(c.x, c.y); if (w) { v += (w.v - v) * w.k; const q = min(1, w.v * 1.25); r += (128 - 108 * q - r) * w.k; g += (136 - 108 * q - g) * w.k; b += (176 - 107 * q - b) * w.k; } }
                 if (c.run > c.heat) { v = max(v, .25 + .6 * c.run); const m = c.run * .8; r += (INK[0] - r) * m; g += (INK[1] - g) * m; b += (INK[2] - b) * m; }
-                if (c.tread && !still) { v = .74 + .26 * sin((c.j - t * 8) * 1.57 + c.i * .25); [r, g, b] = INK; }
                 if (c.lamp) { r = 217; g = 58; b = 18; v = .6 + .3 * sin(t * 4 + c.h * 6); }
                 ctx.fillStyle = `rgb(${max(20, r) | 0},${max(28, g) | 0},${max(c.lamp ? 18 : 69, b) | 0})`;
                 ctx.fillText(type(v), ox + c.i * cw, oy + c.j * ch);
@@ -168,7 +228,7 @@
         hit.addEventListener('pointerenter', (e) => { touch = e.pointerType === 'touch'; place(); if (!touch) { on = true; point(e); wake(); } });
         hit.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; on = true; point(e); wake(); });
         hit.addEventListener('pointerleave', () => { if (!touch) leave(); });
-        hit.addEventListener('click', (e) => { if (!touch || hit.closest('a')) return; on = true; point(e); wake(); clearTimeout(timer); timer = setTimeout(leave, 2600); });   // on phones links still open at once
+        hit.addEventListener('click', (e) => { if (!touch || hit.closest('a')) return; on = true; point(e); if (twist) twist.nudge(at); wake(); clearTimeout(timer); timer = setTimeout(leave, 2600); });   // on phones links still open at once
         img.typed = (to) => { goal = to; wake(); };
         let settle;
         addEventListener('resize', () => { clearTimeout(settle); settle = setTimeout(() => { if (cv) { close(); wake(); } place(); }, 150); });
