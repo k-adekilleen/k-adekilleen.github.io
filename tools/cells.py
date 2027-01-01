@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-ROWS = {'column': 76, 'helmet': 70, 'lighthouse': 80, 'ship': 34, 'satellite': 46, 'tank': 50, 'car': 32}
+ROWS = {'column': 76, 'helmet': 70, 'lighthouse': 80, 'ship': 34, 'satellite': 46, 'tank': 50, 'car': 32, 't38': 42}
 DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz'
 
 
