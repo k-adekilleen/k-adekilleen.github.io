@@ -26,14 +26,14 @@
     // The dots stay where they are and only the grooves move, so it reads as the same print.
     const shaft = () => {
         const N = 64, TOP = 318, END = 1452, CX = 501, half = (y) => 204 + 33 * Math.pow(clamp((y - TOP) / 1182), 1.15);
-        const turn = new Float32Array(N), speed = new Float32Array(N); let gl, lost = false, loc, size = 0, was = null;
+        const turn = new Float32Array(N), speed = new Float32Array(N); let gl, lost = false, loc, blend, shown = 0, size = 0, was = null;
         const cv = document.createElement('canvas');
         const start = () => {
             gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
             if (!gl) { lost = true; return; }
             const program = gl.createProgram(), add = (type, source) => { const o = gl.createShader(type); gl.shaderSource(o, source); gl.compileShader(o); gl.attachShader(program, o); };
             add(gl.VERTEX_SHADER, 'attribute vec3 a; varying vec2 at; varying float turn; void main() { at = a.xy; turn = a.z; gl_Position = vec4((a.x - 250.) / 250. - 1., 1. - (a.y - 318.) / 567., 0, 1); }');
-            add(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 at; varying float turn; uniform float px;
+            add(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 at; varying float turn; uniform float px, on;
                 float ink(float tone, float cell, float c, float s, float gain) {
                     vec2 p = at * 1.4, q = vec2(p.x * c + p.y * s, p.y * c - p.x * s) / cell;
                     float d = clamp((sqrt(max(tone, 0.) / 3.14159) * gain - length(q - floor(q + .5))) * cell * px + .5, 0., 1.);
@@ -48,12 +48,11 @@
                     t = clamp(t, .015, 1.);
                     float fade = 1. - smoothstep(860., 1452., at.y), navy = ink(t * fade, 6., .96593, .25882, 1.14), silver = ink(clamp(t * 1.9 + .06, 0., .97) * fade, 6.3, .70711, .70711, 1.2);
                     vec3 c = mix(mix(vec3(213., 218., 239.), vec3(156., 157., 160.), silver), vec3(20., 28., 69.), navy) / 255.;
-                    float k = smoothstep(.004, .03, abs(turn));
-                    gl_FragColor = vec4(c * k, k);
+                    gl_FragColor = vec4(c * on, on);
                 }`);
             gl.linkProgram(program); if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { lost = true; return; }
             gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-            const a = gl.getAttribLocation(program, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0); loc = gl.getUniformLocation(program, 'px');
+            const a = gl.getAttribLocation(program, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0); loc = gl.getUniformLocation(program, 'px'); blend = gl.getUniformLocation(program, 'on');
             cv.addEventListener('webglcontextlost', () => { lost = true; });
         };
         const row = (y) => (y * 1500 - TOP) / (END - TOP) * (N - 1), angle = (x, y) => Math.asin(max(-.95, min(.95, (x * 1000 - CX) / half(y * 1500))));
@@ -71,6 +70,7 @@
                     for (let i = 1; i < N; i++) { turn[i] = max(-1.5, min(1.5, turn[i] + speed[i] * h)); most = max(most, abs(turn[i]), abs(speed[i]) * .1); }
                 }
                 if (most < .004) { turn.fill(0); speed.fill(0); }
+                shown = ease((most - .004) / .05);                                // the whole shaft changes over together, so no seam shows
                 return most > .004;
             },
             nudge(p) { const r = row(p[1]); for (let i = 1; i < N; i++) speed[i] += 9 * Math.exp(-(((i - r) / 9) ** 2)); },
@@ -79,6 +79,7 @@
                 if (lost) return;
                 const w = round(a.w * .5 * d), h = round(a.h * .756 * d);
                 if (size !== w * 1e4 + h) { cv.width = w; cv.height = h; size = w * 1e4 + h; gl.viewport(0, 0, w, h); gl.uniform1f(loc, a.w * d / 1400); }
+                gl.uniform1f(blend, shown);
                 const v = []; for (let i = 0; i < N; i++) { const y = TOP + (END - TOP) * i / (N - 1); v.push(250, y, turn[i], 750, y, turn[i]); }
                 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, N * 2);
                 ctx.drawImage(cv, .25 * a.w, .212 * a.h, .5 * a.w, .756 * a.h);
