@@ -77,16 +77,11 @@ main { position: relative; z-index: 1; flex: 1; display: grid; grid-template-col
 @media (min-width: 861px) { .home-copy p { white-space: nowrap; } }
 @media (min-width: 1320px) { .plate-home { margin-right: 20px; } }
 
-/* The picture hover (apart.js) */
-.plate-hit, .plate-parts, .part, .lamp { position: absolute; }
+/* The picture hover (hover.js) */
+.plate-hit, .typed { position: absolute; }
 .plate-hit { z-index: 2; }
-.plate-parts { z-index: 0; pointer-events: none; }
-.is-apart .plate { visibility: hidden !important; }
-.part { inset: 0; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.3, 0, .2, 1); }
-.open .part { transform: var(--move); }
-.lamp { opacity: 0; transition: opacity .6s; background: conic-gradient(from 75deg, #fff0, #fffd 13deg, #fffd 17deg, #fff0 30deg 180deg, #fffd 193deg, #fffd 197deg, #fff0 210deg); -webkit-mask: radial-gradient(closest-side, #000, #0008 45%, #0000); mask: radial-gradient(closest-side, #000, #0008 45%, #0000); }
-.open .lamp { opacity: 1; animation: lamp 4.2s ease-in-out infinite; }
-@keyframes lamp { 50% { transform: scaleX(.12); } }
+.typed { z-index: 0; pointer-events: none; }
+.is-typed > img { visibility: hidden !important; }
 
 
 
@@ -132,8 +127,6 @@ main.sides { --work: 31fr; --own: 69fr; display: grid; grid-template-columns: va
 .thing { position: relative; display: block; text-align: center; font-size: 18px; font-weight: 500; }
 .pic { position: relative; display: block; margin-bottom: 22px; }
 .pic img { display: block; width: 100%; height: auto; }
-.pic .typed { position: absolute; pointer-events: none; }
-.pic.is-typed img { visibility: hidden !important; }
 .more { position: absolute; left: 0; right: 0; top: 100%; margin-top: 10px; font-size: 14px; font-weight: 400; color: var(--ink-2); opacity: 0; transition: opacity .35s; }
 [data-side="work"] .more { opacity: 1; }
 

@@ -13,7 +13,7 @@ Pictures arrive as text characters and turn into prints. After adding or changin
 
 The repo is public. Keep drafts and unapproved pages outside it, and preview changes before they are merged.
 
-`research.js` runs the hover on the Research page: the side you point at gets more room, and the other side turns into characters. To add something to Work, copy its `<li>` in `research.html`; use `<a class="thing" href="...">` in place of the `<div>` once there is a page to open.
+`hover.js` is the hover on every picture: characters follow the cursor, and each object has its own touch, listed in `KIND` at the top (a new picture gets the plain version). `research.js` adds the two sides of the Research page: the side you point at gets more room, and the other side turns into characters. To add something to Work, copy its `<li>` in `research.html`; use `<a class="thing" href="...">` in place of the `<div>` once there is a page to open.
 
 ## Rules
 
