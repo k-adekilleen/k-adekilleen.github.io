@@ -109,6 +109,8 @@ main { position: relative; z-index: 1; flex: 1; display: grid; grid-template-col
 .list-tabs > button { font-size: 13px; }
 .list-tabs [aria-pressed="false"] { color: #59618A; }
 .list-tabs [aria-pressed="false"]:hover, .list-tabs > [aria-pressed="true"] { color: var(--ink); }
+.away .item { display: block; }
+.away .item + .item { margin-top: 4px; }
 .js .lists { display: grid; align-items: start; }
 .js .lists .ledger { grid-area: 1 / 1; transition: opacity .3s, visibility .3s; }
 .js .lists:not(.off) .away, .js .lists.off .experience { opacity: 0; visibility: hidden; }
