@@ -1,6 +1,6 @@
 # Topic pages
 
-The Research page shows three ongoing topics: Space (`space.html`), Defense (`defense.html`) and F1 (`f1.html`). Each is a page of charts with almost no writing.
+The Research page has two sides: Work, and Independent, which shows three ongoing topics: Space (`space.html`), Defense (`defense.html`) and F1 (`f1.html`). Each is a page of charts with almost no writing.
 
 ## How they are built
 
@@ -12,6 +12,8 @@ The Research page shows three ongoing topics: Space (`space.html`), Defense (`de
 Pictures arrive as text characters and turn into prints. After adding or changing one, give its `<img>` an empty `data-cells=""`, add it to `ROWS` in `tools/cells.py` and run `python3 tools/cells.py`. The column, helmet, lighthouse and ship are made by the scripts in `tools/pictures/`.
 
 The repo is public. Keep drafts and unapproved pages outside it, and preview changes before they are merged.
+
+`research.js` runs the hover on the Research page: the side you point at gets more room, and the other side turns into characters. To add something to Work, copy its `<li>` in `research.html`; use `<a class="thing" href="...">` in place of the `<div>` once there is a page to open.
 
 ## Rules
 
