@@ -128,7 +128,7 @@ main.sides { --work: 31fr; --own: 69fr; display: grid; grid-template-columns: va
 .side-own::after { content: ""; position: absolute; left: 0; top: 22%; bottom: 24%; width: 1px; background: var(--rule); }
 .side h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; }
 .side ul { display: grid; gap: clamp(18px, 2.8vw, 46px); align-items: end; height: clamp(150px, 22vw, 330px); }
-.side-own ul { grid-template-columns: 1.1fr .82fr 1.1fr; }
+.side-own ul { grid-template-columns: .9fr .84fr 1.1fr; }
 .thing { position: relative; display: block; text-align: center; font-size: 18px; font-weight: 500; }
 .pic { position: relative; display: block; margin-bottom: 22px; }
 .pic img { display: block; width: 100%; height: auto; }
